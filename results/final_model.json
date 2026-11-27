@@ -1,0 +1,162 @@
+{
+  "winner": "LogisticRegression",
+  "rule": {
+    "target": 0.85,
+    "tie_margin": 0.01
+  },
+  "summary": [
+    {
+      "candidate": "LogisticRegression",
+      "heldout_worst": 0.8819369036760341,
+      "lodo_mean": 0.6709961466221531,
+      "lodo_worst": 0.5931391376728189,
+      "meets_target": true
+    },
+    {
+      "candidate": "LogisticRegressionTuned",
+      "heldout_worst": 0.8829474285576164,
+      "lodo_mean": 0.6355162990727302,
+      "lodo_worst": 0.5724895335055722,
+      "meets_target": true
+    },
+    {
+      "candidate": "RandomForest",
+      "heldout_worst": 0.9232834808176189,
+      "lodo_mean": 0.5364982862599418,
+      "lodo_worst": 0.31438026474127556,
+      "meets_target": true
+    },
+    {
+      "candidate": "HistGradientBoosting",
+      "heldout_worst": 0.9250081298421584,
+      "lodo_mean": 0.5220828225540105,
+      "lodo_worst": 0.3197034609404839,
+      "meets_target": true
+    },
+    {
+      "candidate": "LogisticPlusBoosting",
+      "heldout_worst": 0.9177126903683503,
+      "lodo_mean": 0.5144241881908733,
+      "lodo_worst": 0.3324449027810055,
+      "meets_target": true
+    }
+  ],
+  "n_features": 38,
+  "features": [
+    "hashtags_per_tweet_max",
+    "hashtags_per_tweet_min",
+    "hashtags_per_tweet_mean",
+    "hashtags_per_tweet_median",
+    "urls_per_tweet_max",
+    "urls_per_tweet_min",
+    "urls_per_tweet_mean",
+    "urls_per_tweet_median",
+    "mentions_per_tweet_max",
+    "mentions_per_tweet_min",
+    "mentions_per_tweet_mean",
+    "mentions_per_tweet_median",
+    "chars_per_tweet_max",
+    "chars_per_tweet_min",
+    "chars_per_tweet_mean",
+    "chars_per_tweet_median",
+    "words_per_tweet_max",
+    "words_per_tweet_min",
+    "words_per_tweet_mean",
+    "words_per_tweet_median",
+    "digits_per_tweet_max",
+    "digits_per_tweet_min",
+    "digits_per_tweet_mean",
+    "digits_per_tweet_median",
+    "frac_tweets_with_url",
+    "frac_tweets_with_hashtag",
+    "frac_tweets_with_mention",
+    "frac_retweets",
+    "frac_tweets_with_spam_word",
+    "frac_duplicate_tweets",
+    "distinct_mentions_per_tweet",
+    "followers_count",
+    "followees_count",
+    "follower_followee_ratio",
+    "statuses_count",
+    "has_description",
+    "description_length",
+    "screen_name_length"
+  ],
+  "train_accounts": 18974,
+  "fit_ms": 115.95769999257755,
+  "seconds_per_1000_accounts": 0.004936399986036122,
+  "review_band": {
+    "cresci": {
+      "band_low": 0.35,
+      "band_high": 0.65,
+      "share_in_band": 0.05536912751677853,
+      "n_in_band": 99,
+      "accuracy_in_band": 0.6161616161616161,
+      "accuracy_outside_band": 0.9650680876258141,
+      "errors_caught_by_band": 38,
+      "errors_total": 97
+    },
+    "fox8": {
+      "band_low": 0.35,
+      "band_high": 0.65,
+      "share_in_band": 0.08114035087719298,
+      "n_in_band": 37,
+      "accuracy_in_band": 0.6486486486486487,
+      "accuracy_outside_band": 0.9570405727923628,
+      "errors_caught_by_band": 13,
+      "errors_total": 31
+    },
+    "honeypot": {
+      "band_low": 0.35,
+      "band_high": 0.65,
+      "share_in_band": 0.08670592657561708,
+      "n_in_band": 692,
+      "accuracy_in_band": 0.5751445086705202,
+      "accuracy_outside_band": 0.9113733022362464,
+      "errors_caught_by_band": 294,
+      "errors_total": 940
+    }
+  },
+  "shap_top": [
+    {
+      "feature": "distinct_mentions_per_tweet",
+      "mean_abs_shap": 2.0384691742167242
+    },
+    {
+      "feature": "frac_tweets_with_mention",
+      "mean_abs_shap": 1.3504719639514142
+    },
+    {
+      "feature": "statuses_count",
+      "mean_abs_shap": 1.262431093554868
+    },
+    {
+      "feature": "mentions_per_tweet_max",
+      "mean_abs_shap": 1.0770179278859768
+    },
+    {
+      "feature": "digits_per_tweet_mean",
+      "mean_abs_shap": 0.7907973774942275
+    },
+    {
+      "feature": "followees_count",
+      "mean_abs_shap": 0.7796157517336348
+    },
+    {
+      "feature": "frac_retweets",
+      "mean_abs_shap": 0.6532139065028512
+    },
+    {
+      "feature": "description_length",
+      "mean_abs_shap": 0.6087595029688454
+    },
+    {
+      "feature": "follower_followee_ratio",
+      "mean_abs_shap": 0.585841720153425
+    },
+    {
+      "feature": "chars_per_tweet_median",
+      "mean_abs_shap": 0.558133136801651
+    }
+  ]
+}

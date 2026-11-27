@@ -1,0 +1,37 @@
+/* Measure switch, hint and text-equivalent table of the per-source dot plot. */
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.switch legend {
+  padding: 0;
+  margin-bottom: var(--space-1);
+  font-weight: var(--weight-medium);
+}
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: var(--weight-regular);
+}
+.hint {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.details {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+.table {
+  composes: table from '../../styles/shared.module.css';
+  margin-top: var(--space-2);
+}
+.option input {
+  width: auto;
+}

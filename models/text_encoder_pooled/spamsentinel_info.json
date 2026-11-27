@@ -1,0 +1,45 @@
+{
+  "model_name": "cardiffnlp/twitter-roberta-base",
+  "best": {
+    "epoch": 1,
+    "val_loss": 0.27813631296157837,
+    "val_f1_macro": 0.8686417217360243
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.38417922288235207,
+      "val_loss": 0.27813631296157837,
+      "val_f1_macro": 0.8686417217360243
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.26018925342178634,
+      "val_loss": 0.313561350107193,
+      "val_f1_macro": 0.8549940105232832
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.20005073401839768,
+      "val_loss": 0.34689056873321533,
+      "val_f1_macro": 0.8649235867547584
+    }
+  ],
+  "train_seconds": 961.8838280999989,
+  "n_train": 17077,
+  "n_val": 1898,
+  "config": {
+    "model_name": "cardiffnlp/twitter-roberta-base",
+    "fallback_model": "distilroberta-base",
+    "max_length": 256,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "epochs": 3,
+    "warmup_ratio": 0.06,
+    "val_fraction": 0.1,
+    "fp16": true,
+    "seed": 42
+  }
+}

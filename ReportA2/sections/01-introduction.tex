@@ -1,0 +1,20 @@
+\section{Introduction}
+
+Social media platforms carry an estimated 5.66~billion user identities, a figure that its own source warns may include duplicate and false accounts \parencite{kemp2025digital2026}. Fake accounts are also a route to financial harm: in 2024, Australians reported \$69.5~million lost to social media scams \parencite{nasc2025scamlosses}.
+
+SpamSentinel helps \textbf{community and platform moderators}, often volunteers with limited time and no machine learning background, decide which accounts deserve review. It scores an account, explains the score and sends uncertain cases to a person, so the moderator keeps the final decision.
+
+\section{Problem Framing}
+
+The task is to label an account as spam or genuine from its profile and recent tweets. A missed spam account does more harm than a false alarm, because a moderator can overturn an alarm but never sees a miss. The Plan therefore set two targets: macro-F1 of at least 0.85 on held-out data, and a spam detection rate (TPR) above the 72.4\% reported for PRISMO \parencite{agrawal2018prismo}.
+
+Existing solutions have three limits:
+\begin{itemize}[nosep]
+  \item \textbf{Manual review} cannot keep pace with the volume of accounts.
+  \item \textbf{Published scores flatter the tools.} \textcite{hays2023simplistic} found that shallow decision trees approach state-of-the-art results on most bot benchmarks, and that models do not generalise to other datasets.
+  \item \textbf{Bots now write with LLMs.} The fox8 botnet used ChatGPT to generate its content \parencite{yang2024anatomy}, and LLMs can also help bots evade detectors \parencite{feng2024botsay}.
+\end{itemize}
+
+Machine learning suits the task because spam behaviour combines many weak signals and changes over time, which fixed rules handle poorly. PRISMO remains the project's backbone. It uses three optimisers to select a small feature set, which cuts the data a moderator must supply. Because its features count things in tweets without reading them, LLMs are tested as an extension.
+
+This leads to the project's main question: \textbf{does a model still work on a source it has never seen?} A moderator's accounts will not come from a benchmark, so this report treats leave-one-dataset-out (LODO) testing as the headline measure and held-out scores as a secondary one.

@@ -1,0 +1,147 @@
+/* The review band treatment (see docs/design-system.md): highlighter fill, diagonal hatching, an edge rule each side,
+   an ink needle for the score. Used by ReviewBand, ScoreCell and LabelTag; the charts draw the same from the same tokens. */
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+/* The band's face: highlighter fill, hatching and an edge rule each side. The one definition, composed by .band and
+   .key here and by the brand mark. */
+.bandFace {
+  border-right: var(--rule-strong) solid var(--band-edge);
+  border-left: var(--rule-strong) solid var(--band-edge);
+  background: var(--band-pattern), var(--band-fill);
+}
+
+.track {
+  position: relative;
+  display: block;
+  height: var(--band-track-height);
+  border: var(--rule) solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--color-surface-2);
+}
+
+.band {
+  composes: bandFace;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: block;
+}
+
+.needle {
+  position: absolute;
+  top: calc(var(--needle-overhang) * -1);
+  bottom: calc(var(--needle-overhang) * -1);
+  display: block;
+  width: var(--needle-width);
+  margin-left: calc(var(--needle-width) / -2);
+  border-radius: var(--radius-hair);
+  background: var(--color-ink);
+  box-shadow: 0 0 0 var(--rule) var(--color-surface);
+}
+
+.ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+/* A small sample of the band beside its words, like a legend key. */
+.key {
+  composes: bandFace;
+  flex: none;
+  width: var(--band-key-width);
+  height: var(--band-track-mini);
+}
+
+/* Score cell: figure first (right-aligned digits), then the small track. */
+.cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.figure {
+  min-width: var(--score-figure-min);
+  font-family: var(--font-display);
+  font-weight: var(--weight-medium);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.mini {
+  width: var(--score-cell-track);
+  height: var(--band-track-mini);
+}
+.mini .band {
+  border-width: 0 var(--rule);
+}
+.mini .needle {
+  top: calc(var(--needle-overhang-mini) * -1);
+  bottom: calc(var(--needle-overhang-mini) * -1);
+}
+
+/* Label tag: words always, with a swatch in the chart colour. Square corners, not a pill. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  border: var(--rule) solid currentColor;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--line-height-tag);
+  white-space: nowrap;
+}
+.large {
+  padding: var(--space-1) var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+}
+.swatch {
+  flex: none;
+  width: var(--swatch);
+  height: var(--swatch);
+  background: currentColor;
+}
+.likely_spam {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+.likely_genuine {
+  background: var(--color-genuine-bg);
+  color: var(--color-genuine);
+}
+.needs_review {
+  background: var(--color-warn-bg);
+  color: var(--color-warn);
+}
+.needs_review .swatch {
+  border: var(--rule) solid var(--band-edge);
+  background: var(--band-pattern), var(--band-fill);
+}
+
+/* Windows high contrast: backgrounds are dropped, so keep the edges and draw the needle in the system text colour. */
+@media (forced-colors: active) {
+  .needle {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+  .band,
+  .key,
+  .needs_review .swatch {
+    border-color: CanvasText;
+  }
+}

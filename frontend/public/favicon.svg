@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- SpamSentinel mark: an ink tile with the hatched review band and the score needle (colours from tokens.css). -->
+  <defs>
+    <clipPath id="band"><rect x="10" y="7" width="12" height="18"/></clipPath>
+  </defs>
+  <rect width="32" height="32" rx="5" fill="#1c2530"/>
+  <rect x="10" y="7" width="12" height="18" fill="#f8de85"/>
+  <g clip-path="url(#band)" stroke="#d3a321" stroke-width="1.5">
+    <path d="M4 27 L24 7 M8 27 L28 7 M12 27 L32 7 M0 27 L20 7 M-4 27 L16 7"/>
+  </g>
+  <path d="M10 7 V25 M22 7 V25" stroke="#8c6200" stroke-width="2"/>
+  <rect x="17.5" y="4" width="3" height="24" rx="1" fill="#fbfcfa"/>
+</svg>

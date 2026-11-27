@@ -1,0 +1,51 @@
+feature,in_final_model,category,unit,description,integer,binary,train_min,train_p01,train_median,train_p99,train_max,missing_rate
+hashtags_per_tweet_max,True,content,per tweet,Max number of hashtags per tweet,False,False,0.0,0.0,2.0,11.0,28.0,0.0
+hashtags_per_tweet_min,True,content,per tweet,Min number of hashtags per tweet,False,False,0.0,0.0,0.0,0.0,6.0,0.0
+hashtags_per_tweet_mean,True,content,per tweet,Mean number of hashtags per tweet,False,False,0.0,0.0,0.06,1.548261904761906,6.97,0.0
+hashtags_per_tweet_median,True,content,per tweet,Median number of hashtags per tweet,False,False,0.0,0.0,0.0,1.0,7.0,0.0
+urls_per_tweet_max,True,content,per tweet,Max number of URLs per tweet,False,False,0.0,0.0,1.0,3.0,7.0,0.0
+urls_per_tweet_min,True,content,per tweet,Min number of URLs per tweet,False,False,0.0,0.0,0.0,1.0,3.0,0.0
+urls_per_tweet_mean,True,content,per tweet,Mean number of URLs per tweet,False,False,0.0,0.0,0.2323232323232323,1.0714285714285714,4.625,0.0
+urls_per_tweet_median,True,content,per tweet,Median number of URLs per tweet,False,False,0.0,0.0,0.0,1.0,5.0,0.0
+mentions_per_tweet_max,True,content,per tweet,Max number of mentions per tweet,False,False,0.0,0.0,1.0,11.0,28.0,0.0
+mentions_per_tweet_min,True,content,per tweet,Min number of mentions per tweet,False,False,0.0,0.0,0.0,0.0,6.0,0.0
+mentions_per_tweet_mean,True,content,per tweet,Mean number of mentions per tweet,False,False,0.0,0.0,0.3764705882352941,1.745,8.43,0.0
+mentions_per_tweet_median,True,content,per tweet,Median number of mentions per tweet,False,False,0.0,0.0,0.0,1.0,9.0,0.0
+chars_per_tweet_max,True,content,per tweet,Max number of characters per tweet,False,False,3.0,41.0,140.0,151.0,374.0,0.0
+chars_per_tweet_min,True,content,per tweet,Min number of characters per tweet,False,False,0.0,0.0,14.0,119.27000000000044,160.0,0.0
+chars_per_tweet_mean,True,content,per tweet,Mean number of characters per tweet,False,False,3.0,24.839875,78.34241379310345,135.64090000000002,179.795,0.0
+chars_per_tweet_median,True,content,per tweet,Median number of characters per tweet,False,False,3.0,20.5,76.0,140.0,202.0,0.0
+words_per_tweet_max,True,content,per tweet,Max number of words per tweet,False,False,1.0,4.0,27.0,34.0,63.0,0.0
+words_per_tweet_min,True,content,per tweet,Min number of words per tweet,False,False,0.0,0.0,1.0,15.0,27.0,0.0
+words_per_tweet_mean,True,content,per tweet,Mean number of words per tweet,False,False,1.0,1.5786499999999999,12.352190476190476,20.616616564967693,28.51,0.0
+words_per_tweet_median,True,content,per tweet,Median number of words per tweet,False,False,1.0,1.0,12.0,21.0,29.0,0.0
+digits_per_tweet_max,True,content,per tweet,Max number of numeric characters per tweet,False,False,0.0,0.0,8.0,34.0,123.0,0.0
+digits_per_tweet_min,True,content,per tweet,Min number of numeric characters per tweet,False,False,0.0,0.0,0.0,3.0,67.0,0.0
+digits_per_tweet_mean,True,content,per tweet,Mean number of numeric characters per tweet,False,False,0.0,0.0,0.95,6.5,71.8,0.0
+digits_per_tweet_median,True,content,per tweet,Median number of numeric characters per tweet,False,False,0.0,0.0,0.0,6.0,71.5,0.0
+frac_tweets_with_url,True,content,fraction,Fraction of tweets containing a URL,False,False,0.0,0.0,0.2261306532663316,1.0,1.0,0.0
+frac_tweets_with_hashtag,True,content,fraction,Fraction of tweets containing a hashtag,False,False,0.0,0.0,0.05,0.8813500000000022,1.0,0.0
+frac_tweets_with_mention,True,content,fraction,Fraction of tweets mentioning another user,False,False,0.0,0.0,0.3643410852713178,0.9886737174427783,1.0,0.0
+frac_replies,False,content,fraction,Fraction of tweets that are replies,False,False,0.0,0.0,0.295,0.685,0.99,0.5270369979972594
+frac_retweets,True,content,fraction,Fraction of tweets that are retweets,False,False,0.0,0.0,0.0,0.8241206030150754,1.0,0.0
+frac_tweets_with_spam_word,True,content,fraction,Fraction of tweets containing a common spam word,False,False,0.0,0.0,0.025,0.8429688863041596,1.0,0.0
+frac_duplicate_tweets,True,content,fraction,"Fraction of tweets that repeat another tweet (ignoring URLs, mentions and numbers)",False,False,0.0,0.0,0.01,0.865,0.995,0.0
+frac_third_party_client,False,content,fraction,Fraction of tweets posted from a non-official (third-party or automated) client,False,False,0.0,0.0,0.0,1.0,1.0,0.5270369979972594
+n_distinct_sources,False,content,count,Number of different clients used to post,True,False,1.0,1.0,1.0,11.0,20.0,0.5270369979972594
+distinct_mentions_per_tweet,True,content,per tweet,"Distinct users mentioned, divided by tweets analysed",False,False,0.0,0.0,0.185,1.1635892181588905,6.625,0.0
+followers_count,True,behaviour,count,Number of followers,True,False,0.0,0.0,108.0,59360.22000000039,106938028.0,0.0
+followees_count,True,behaviour,count,Number of accounts followed,True,False,0.0,0.0,192.0,16762.240000000005,173953.0,0.0
+follower_followee_ratio,True,behaviour,ratio,Followers divided by followees,False,False,0.0,0.0,0.5566725365011913,121.72210383516953,2492897.0,0.0
+statuses_count,True,behaviour,count,Total tweets posted over the account's life,True,False,1.0,1.0,238.0,57436.51000000027,395837.0,0.0
+favourites_count,False,behaviour,count,Tweets the account has liked,True,False,0.0,0.0,0.0,46779.70000000022,910116.0,0.5270369979972594
+listed_count,False,behaviour,count,Public lists that include the account,True,False,0.0,0.0,1.0,1320.0,141231.0,0.5270369979972594
+default_profile,False,profile,yes/no,Profile theme never changed from the default,False,True,0.0,0.0,0.0,1.0,1.0,0.5270369979972594
+default_profile_image,False,profile,yes/no,Uses the default profile image,False,True,0.0,0.0,0.0,1.0,1.0,0.5270369979972594
+has_description,True,profile,yes/no,Profile has a description,False,True,0.0,0.0,1.0,1.0,1.0,0.0
+description_length,True,profile,characters,Length of the profile description,True,False,0.0,0.0,38.0,160.0,474.0,0.0
+name_length,False,profile,characters,Length of the display name,True,False,0.0,3.0,13.0,20.0,49.0,0.5270369979972594
+screen_name_length,True,profile,characters,Length of the username,True,False,3.0,5.0,11.0,15.0,15.0,0.0
+screen_name_digits,False,profile,count,Digits in the username,True,False,0.0,0.0,0.0,5.0,9.0,0.5270369979972594
+has_url,False,profile,yes/no,Profile links to a website,False,True,0.0,0.0,0.0,1.0,1.0,0.5270369979972594
+geo_enabled,False,profile,yes/no,Location tagging enabled,False,True,0.0,0.0,0.0,1.0,1.0,0.5270369979972594
+verified,False,profile,yes/no,Account is verified,False,True,0.0,0.0,0.0,1.0,1.0,0.5270369979972594

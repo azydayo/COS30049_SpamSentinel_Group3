@@ -1,0 +1,107 @@
+{
+  "seed": 404,
+  "n_candidates": 64,
+  "n_train": 7151,
+  "fs4": [
+    "urls_per_tweet_median",
+    "mentions_per_tweet_max",
+    "retweets_received_per_tweet_mean",
+    "frac_duplicate_tweets",
+    "n_tweets_collected",
+    "followers_count",
+    "followees_count",
+    "listed_count",
+    "account_age_days",
+    "max_tweets_in_a_week",
+    "default_profile",
+    "has_description",
+    "description_length",
+    "geo_enabled"
+  ],
+  "priority_1": [
+    "geo_enabled"
+  ],
+  "priority_2": [
+    "urls_per_tweet_median",
+    "mentions_per_tweet_max",
+    "retweets_received_per_tweet_mean",
+    "frac_duplicate_tweets",
+    "n_tweets_collected",
+    "followers_count",
+    "followees_count",
+    "listed_count",
+    "account_age_days",
+    "max_tweets_in_a_week",
+    "default_profile",
+    "has_description",
+    "description_length"
+  ],
+  "fs4_fitness_f1": 0.9891191751467009,
+  "GA": {
+    "features": [
+      "retweets_received_per_tweet_mean",
+      "frac_replies",
+      "frac_tweets_with_spam_word",
+      "n_tweets_collected",
+      "followers_count",
+      "followees_count",
+      "listed_count",
+      "account_age_days",
+      "max_tweets_in_a_week",
+      "inter_tweet_hours_mean",
+      "has_description",
+      "geo_enabled",
+      "verified"
+    ],
+    "macro_f1": 0.9911397625076925,
+    "seconds": 269.9438322999995
+  },
+  "PSO": {
+    "features": [
+      "hashtags_per_tweet_mean",
+      "urls_per_tweet_median",
+      "mentions_per_tweet_max",
+      "chars_per_tweet_min",
+      "words_per_tweet_max",
+      "words_per_tweet_min",
+      "digits_per_tweet_mean",
+      "retweets_received_per_tweet_max",
+      "retweets_received_per_tweet_median",
+      "frac_tweets_with_url",
+      "frac_duplicate_tweets",
+      "followees_count",
+      "statuses_count",
+      "favourites_count",
+      "max_tweets_in_a_week",
+      "inter_tweet_hours_median",
+      "default_profile",
+      "has_description",
+      "description_length",
+      "geo_enabled"
+    ],
+    "macro_f1": 0.9895898273437816,
+    "seconds": 391.4479280000014
+  },
+  "SA": {
+    "features": [
+      "urls_per_tweet_max",
+      "urls_per_tweet_median",
+      "mentions_per_tweet_max",
+      "chars_per_tweet_median",
+      "retweets_received_per_tweet_min",
+      "retweets_received_per_tweet_mean",
+      "frac_duplicate_tweets",
+      "n_tweets_collected",
+      "distinct_mentions_per_tweet",
+      "followers_count",
+      "listed_count",
+      "account_age_days",
+      "default_profile",
+      "description_length",
+      "name_length",
+      "geo_enabled"
+    ],
+    "macro_f1": 0.9905159680312527,
+    "seconds": 11807.097310600002
+  }
+}

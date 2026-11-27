@@ -1,0 +1,54 @@
+{
+  "model_name": "cardiffnlp/twitter-roberta-base",
+  "best": {
+    "epoch": 2,
+    "val_loss": 0.13232916593551636,
+    "val_f1_macro": 0.945677690007587
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.2580404118553876,
+      "val_loss": 0.14407455921173096,
+      "val_f1_macro": 0.9377595303211657
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.14168112042819891,
+      "val_loss": 0.13232916593551636,
+      "val_f1_macro": 0.945677690007587
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.12073663243141126,
+      "val_loss": 0.15494221448898315,
+      "val_f1_macro": 0.9441431682369434
+    }
+  ],
+  "train_seconds": 593.5686291999882,
+  "n_train": 6436,
+  "n_val": 716,
+  "config": {
+    "model_name": "cardiffnlp/twitter-roberta-base",
+    "fallback_model": "distilroberta-base",
+    "max_length": 256,
+    "batch_size": 16,
+    "eval_batch_size": 64,
+    "lr": 2e-05,
+    "weight_decay": 0.01,
+    "epochs": 3,
+    "warmup_ratio": 0.06,
+    "val_fraction": 0.1,
+    "fp16": true,
+    "seed": 42
+  },
+  "test_metrics": {
+    "accuracy": 0.9547233091112354,
+    "tpr": 0.9797125950972105,
+    "tnr": 0.905940594059406,
+    "precision": 0.953125,
+    "f1_spam": 0.9662359316381826,
+    "f1_macro": 0.9487668207809233,
+    "roc_auc": 0.9852921894049085
+  }
+}

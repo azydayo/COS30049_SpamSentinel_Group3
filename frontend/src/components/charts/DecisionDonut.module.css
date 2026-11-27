@@ -1,0 +1,9 @@
+/* Text equivalent of the decisions donut: a collapsible table of counts per decision. */
+.details {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+.table {
+  composes: table from '../../styles/shared.module.css';
+  margin-top: var(--space-2);
+}

@@ -1,0 +1,79 @@
+/* Dashboard: queue first (next to review, wide, beside review progress), then the two charts, then totals by label.
+   Shared pieces come from styles/shared.module.css. */
+.lead {
+  composes: lead from '../styles/shared.module.css';
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.first {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(var(--col-min-side), 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+@media (max-width: 64rem) {
+  .first {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--col-min-chart), 100%), 1fr));
+  gap: var(--space-4);
+}
+.card {
+  composes: sheet from '../styles/shared.module.css';
+}
+.wide {
+  border-top: var(--rule-strong) solid var(--color-ink);
+}
+/* Reviewed count as a large figure in the display face. */
+.big {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+.big strong {
+  font-size: var(--text-2xl);
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  composes: muted from '../styles/shared.module.css';
+}
+.alert {
+  composes: alert from '../styles/shared.module.css';
+}
+.empty {
+  composes: empty from '../styles/shared.module.css';
+  background: var(--color-surface);
+}
+.single {
+  margin-top: var(--space-4);
+}
+.scroll {
+  composes: scroll from '../styles/shared.module.css';
+}
+.table {
+  composes: table from '../styles/shared.module.css';
+}
+.table td {
+  height: var(--row-height);
+}
+.num {
+  composes: num from '../styles/shared.module.css';
+}
+.account {
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+.table .action {
+  text-align: right;
+}
+/* On narrow screens rows keep to one line and the table scrolls in its region, so the queue stays dense. */
+@media (max-width: 48rem) {
+  .table td {
+    white-space: nowrap;
+  }
+}

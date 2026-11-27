@@ -1,0 +1,154 @@
+{
+  "lodo|cresci|all|RandomForest": {
+    "model__class_weight": "balanced",
+    "model__max_depth": null,
+    "model__max_features": "log2",
+    "model__min_samples_leaf": 47,
+    "model__n_estimators": 152
+  },
+  "lodo|fox8|all|RandomForest": {
+    "model__class_weight": "balanced",
+    "model__max_depth": 10,
+    "model__max_features": "sqrt",
+    "model__min_samples_leaf": 3,
+    "model__n_estimators": 406
+  },
+  "lodo|honeypot|all|RandomForest": {
+    "model__class_weight": null,
+    "model__max_depth": 5,
+    "model__max_features": 0.3,
+    "model__min_samples_leaf": 47,
+    "model__n_estimators": 150
+  },
+  "final|all|RandomForest": {
+    "model__class_weight": "balanced",
+    "model__max_depth": 10,
+    "model__max_features": "sqrt",
+    "model__min_samples_leaf": 3,
+    "model__n_estimators": 406
+  },
+  "lodo|cresci|all|HistGradientBoosting": {
+    "model__l2_regularization": 0.004936948694960458,
+    "model__learning_rate": 0.03781324384545034,
+    "model__max_features": 0.3457888702304499,
+    "model__max_iter": 437,
+    "model__max_leaf_nodes": 5,
+    "model__min_samples_leaf": 138
+  },
+  "lodo|fox8|all|HistGradientBoosting": {
+    "model__l2_regularization": 0.7128188058401367,
+    "model__learning_rate": 0.13297554090738672,
+    "model__max_features": 0.649021758055597,
+    "model__max_iter": 304,
+    "model__max_leaf_nodes": 17,
+    "model__min_samples_leaf": 107
+  },
+  "lodo|honeypot|all|HistGradientBoosting": {
+    "model__l2_regularization": 0.014421346497969485,
+    "model__learning_rate": 0.017303875834205888,
+    "model__max_features": 0.9437581218740585,
+    "model__max_iter": 94,
+    "model__max_leaf_nodes": 60,
+    "model__min_samples_leaf": 138
+  },
+  "final|all|HistGradientBoosting": {
+    "model__l2_regularization": 0.07362945281639216,
+    "model__learning_rate": 0.18631003721334807,
+    "model__max_features": 0.7442460308702239,
+    "model__max_iter": 378,
+    "model__max_leaf_nodes": 42,
+    "model__min_samples_leaf": 22
+  },
+  "lodo|cresci|all|LogisticRegression": {
+    "model__C": 0.008263688714158009,
+    "model__class_weight": "balanced"
+  },
+  "lodo|fox8|all|LogisticRegression": {
+    "model__C": 14.528246637516036,
+    "model__class_weight": "balanced"
+  },
+  "lodo|honeypot|all|LogisticRegression": {
+    "model__C": 14.528246637516036,
+    "model__class_weight": "balanced"
+  },
+  "final|all|LogisticRegression": {
+    "model__C": 0.0745934328572655,
+    "model__class_weight": null
+  },
+  "lodo|cresci|no_time|RandomForest": {
+    "model__class_weight": "balanced",
+    "model__max_depth": null,
+    "model__max_features": "sqrt",
+    "model__min_samples_leaf": 39,
+    "model__n_estimators": 221
+  },
+  "lodo|fox8|no_time|RandomForest": {
+    "model__class_weight": "balanced",
+    "model__max_depth": 10,
+    "model__max_features": "sqrt",
+    "model__min_samples_leaf": 3,
+    "model__n_estimators": 406
+  },
+  "lodo|honeypot|no_time|RandomForest": {
+    "model__class_weight": null,
+    "model__max_depth": 5,
+    "model__max_features": 0.3,
+    "model__min_samples_leaf": 47,
+    "model__n_estimators": 150
+  },
+  "final|no_time|RandomForest": {
+    "model__class_weight": "balanced",
+    "model__max_depth": 10,
+    "model__max_features": "sqrt",
+    "model__min_samples_leaf": 3,
+    "model__n_estimators": 406
+  },
+  "lodo|cresci|no_time|HistGradientBoosting": {
+    "model__l2_regularization": 0.06700979385989832,
+    "model__learning_rate": 0.02102146663035812,
+    "model__max_features": 0.533207958296293,
+    "model__max_iter": 495,
+    "model__max_leaf_nodes": 14,
+    "model__min_samples_leaf": 132
+  },
+  "lodo|fox8|no_time|HistGradientBoosting": {
+    "model__l2_regularization": 0.001451223686289318,
+    "model__learning_rate": 0.11213346937437467,
+    "model__max_features": 0.2887126566494651,
+    "model__max_iter": 429,
+    "model__max_leaf_nodes": 16,
+    "model__min_samples_leaf": 183
+  },
+  "lodo|honeypot|no_time|HistGradientBoosting": {
+    "model__l2_regularization": 0.005337032762603957,
+    "model__learning_rate": 0.018659959624904916,
+    "model__max_features": 0.4433937943676302,
+    "model__max_iter": 71,
+    "model__max_leaf_nodes": 47,
+    "model__min_samples_leaf": 93
+  },
+  "final|no_time|HistGradientBoosting": {
+    "model__l2_regularization": 0.7128188058401367,
+    "model__learning_rate": 0.13297554090738672,
+    "model__max_features": 0.649021758055597,
+    "model__max_iter": 304,
+    "model__max_leaf_nodes": 17,
+    "model__min_samples_leaf": 107
+  },
+  "lodo|cresci|no_time|LogisticRegression": {
+    "model__C": 73.92266140516048,
+    "model__class_weight": null
+  },
+  "lodo|fox8|no_time|LogisticRegression": {
+    "model__C": 55.51721685244721,
+    "model__class_weight": "balanced"
+  },
+  "lodo|honeypot|no_time|LogisticRegression": {
+    "model__C": 55.51721685244721,
+    "model__class_weight": "balanced"
+  },
+  "final|no_time|LogisticRegression": {
+    "model__C": 1.1435780278433403,
+    "model__class_weight": null
+  }
+}

@@ -1,0 +1,59 @@
+\section{Data Collection}
+
+All sources are open academic datasets chosen for three criteria: account-level labels, relevance to spam or automated abuse, and, where possible, tweet text. They were downloaded with scripted steps, so the collection can be repeated. Table~\ref{tab:sources} lists them.
+
+\begin{table}[ht]
+\centering\small
+\caption{Data sources after cleaning}\label{tab:sources}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth} r l >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{Source} & \textbf{Accounts} & \textbf{Tier} & \textbf{Why it is included} \\
+  \midrule
+  Cresci-2017 \parencite{cresci2017paradigm} & 8,939 & Content & Spambot families with tweets; the starting benchmark \\
+  Social Honeypot \parencite{lee2011seven} & 39,904 & Content & Polluters caught by honeypots; the nearest stand-in for PRISMO's data \\
+  fox8-23 \parencite{yang2024anatomy} & 2,279 & Content & ChatGPT-driven bots and humans; the LLM-era threat \\
+  Bot Repository \parencite{botrepository} (11 sets) and unused Cresci groups & About 100,000 & Profile & Varied bots and humans, without tweets \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+The pooled data holds 51,122 accounts in the content tier and 150,034 in the profile tier. The unit's basic datasets were reviewed and not used, because this project detects spam accounts rather than spam messages. Its spam set holds 5,728 emails with no account information, so none of the model's features could be computed from it, and the others cover unrelated topics.
+
+\needspace{4\baselineskip}
+Three challenges shaped the collection:
+\begin{itemize}[nosep]
+  \item \textbf{PRISMO's dataset} \parencite{benevenuto2010detecting} was not released by the project's decision date. Social Honeypot took its place as the closest available data.
+  \item \textbf{Labels differ.} Some sets label \enquote{bots} rather than \enquote{spam}. Each source is reported separately, so one label is not assumed to mean the same everywhere.
+  \item \textbf{fox8's humans come from older benchmarks.} Any model could separate the classes through collection differences alone, so fox8 scores need care.
+\end{itemize}
+
+\section{Data Processing}
+
+The steps, and the reason for each, are:
+\begin{enumerate}[nosep]
+  \item \textbf{Cleaning.} Accounts appearing in several groups with conflicting labels were removed (44 in Honeypot), because neither label can be trusted. Screen names were dropped for privacy.
+  \item \textbf{Giveaway text.} A total of 4,707 self-revealing fox8 tweets, such as \enquote{as an AI language model}, were removed. They were how the botnet was found \parencite{yang2024anatomy}, and a text model would otherwise learn only that phrase.
+  \item \textbf{Merging.} Sources were joined on a common feature schema and deduplicated by account ID, removing 6 content rows and 1,095 profile rows, so no account can appear in both training and test data.
+  \item \textbf{Feature engineering.} Up to 64 features were derived: profile counts, ratios, and tweet behaviour such as mentions, URLs and timing. Forty-eight are available in all three content sources.
+  \item \textbf{Missing values.} A feature a source cannot provide stays missing rather than being invented. Median imputation happens inside each model pipeline, so test data never influences it.
+  \item \textbf{Normalisation.} Count features are heavily skewed, so logistic regression and clustering use a log transform and standardisation. Tree models do not need scaling.
+  \item \textbf{Balancing.} Training data is capped at 5,000 accounts per class per source, otherwise Honeypot would swamp the others.
+  \item \textbf{Text.} For text models, each account has an English-only bio and up to 20 recent tweets. Without this filter, a model could learn \enquote{Italian means spam} from one Cresci family.
+  \item \textbf{Time-dependent features.} A \enquote{no-time} set removes account age, tweet rates and tweet gaps, leaving 51 of the 64 features. These partly record when each dataset was collected rather than how the account behaves.
+\end{enumerate}
+
+\section{Data Analysis}
+
+The exploratory analysis in \texttt{ml/notebooks/eda.ipynb} asks whether spam looks the same in every source. For each feature and source, a Mann-Whitney U test compared spam with genuine accounts. With samples this large almost every difference is significant, so the rank-biserial effect size and its direction were used instead.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.82\textwidth]{report_feature_shift.png}
+  \caption{Direction of the spam signal per source. Features above the white line flip direction between sources; those below agree. An asterisk marks a time-dependent feature.}\label{fig:shift}
+\end{figure}
+
+Figure~\ref{fig:shift} shows the central finding. Of the 48 features available everywhere, 22 flip direction, with an effect above 0.1 each way. Mention features are the clearest case: fox8 bots mention others more than their humans do, while Cresci spambots mention others less. Only 8 agree, among them a low follower-to-followee ratio and a low total tweet count.
+
+A second test confirms the shift. A Random Forest can predict an account's source from its features with 0.938 balanced accuracy, so the sources differ in ways that have nothing to do with spam. High within-source scores therefore prove little, which is why LODO became the headline test.
+
+The feature \texttt{n\_tweets\_collected} partly reflects how each dataset was gathered. Removing it changed LODO macro-F1 for logistic regression only slightly (Cresci 0.81 to 0.77, fox8 0.66 to 0.65, Honeypot unchanged at 0.59), so the final model drops it. Removing \texttt{statuses\_count} cost more (fox8 0.66 to 0.57), so it stays.

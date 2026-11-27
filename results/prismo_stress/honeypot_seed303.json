@@ -1,0 +1,106 @@
+{
+  "seed": 303,
+  "n_candidates": 48,
+  "n_train": 10000,
+  "fs4": [
+    "hashtags_per_tweet_max",
+    "urls_per_tweet_max",
+    "chars_per_tweet_max",
+    "words_per_tweet_mean",
+    "digits_per_tweet_max",
+    "digits_per_tweet_median",
+    "frac_retweets",
+    "frac_tweets_with_spam_word",
+    "n_tweets_collected",
+    "distinct_mentions_per_tweet",
+    "followees_count",
+    "follower_followee_ratio",
+    "account_age_days",
+    "inter_tweet_hours_mean"
+  ],
+  "priority_1": [
+    "frac_retweets",
+    "n_tweets_collected",
+    "followees_count",
+    "follower_followee_ratio",
+    "account_age_days"
+  ],
+  "priority_2": [
+    "hashtags_per_tweet_max",
+    "urls_per_tweet_max",
+    "chars_per_tweet_max",
+    "words_per_tweet_mean",
+    "digits_per_tweet_max",
+    "digits_per_tweet_median",
+    "frac_tweets_with_spam_word",
+    "distinct_mentions_per_tweet",
+    "inter_tweet_hours_mean"
+  ],
+  "fs4_fitness_f1": 0.9249959973134425,
+  "GA": {
+    "features": [
+      "hashtags_per_tweet_max",
+      "chars_per_tweet_min",
+      "digits_per_tweet_max",
+      "digits_per_tweet_median",
+      "frac_retweets",
+      "frac_tweets_with_spam_word",
+      "frac_duplicate_tweets",
+      "n_tweets_collected",
+      "distinct_mentions_per_tweet",
+      "followees_count",
+      "follower_followee_ratio",
+      "account_age_days",
+      "inter_tweet_hours_mean"
+    ],
+    "macro_f1": 0.9282919717491636,
+    "seconds": 378.5844311999972
+  },
+  "PSO": {
+    "features": [
+      "hashtags_per_tweet_min",
+      "urls_per_tweet_max",
+      "mentions_per_tweet_max",
+      "chars_per_tweet_max",
+      "words_per_tweet_min",
+      "words_per_tweet_mean",
+      "digits_per_tweet_median",
+      "frac_retweets",
+      "n_tweets_collected",
+      "followers_count",
+      "followees_count",
+      "follower_followee_ratio",
+      "statuses_count",
+      "account_age_days",
+      "inter_tweet_hours_max",
+      "inter_tweet_hours_min",
+      "inter_tweet_hours_mean"
+    ],
+    "macro_f1": 0.926393346317964,
+    "seconds": 500.45208170000114
+  },
+  "SA": {
+    "features": [
+      "hashtags_per_tweet_max",
+      "hashtags_per_tweet_median",
+      "urls_per_tweet_max",
+      "chars_per_tweet_max",
+      "words_per_tweet_mean",
+      "digits_per_tweet_max",
+      "digits_per_tweet_mean",
+      "frac_tweets_with_hashtag",
+      "frac_retweets",
+      "frac_tweets_with_spam_word",
+      "n_tweets_collected",
+      "distinct_mentions_per_tweet",
+      "followees_count",
+      "follower_followee_ratio",
+      "account_age_days",
+      "tweets_per_day_lifetime",
+      "inter_tweet_hours_median",
+      "has_description"
+    ],
+    "macro_f1": 0.9280902938916439,
+    "seconds": 373.5844939999988
+  }
+}

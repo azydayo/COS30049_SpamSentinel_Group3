@@ -1,0 +1,63 @@
+/* Toasts: an ink slip at the bottom right with a status rule and a Dismiss button; fades in unless reduced motion is on. */
+.stack {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  left: var(--space-4);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: var(--toast-width);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border-left: var(--rule-status) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  box-shadow: var(--shadow-overlay);
+  pointer-events: auto;
+  animation: toast-in var(--motion-sheet) var(--ease-out);
+}
+@keyframes toast-in {
+  from {
+    transform: translateY(var(--motion-toast-distance));
+    opacity: 0;
+  }
+}
+.error {
+  border-left-color: var(--chart-spam);
+}
+
+.message {
+  flex: 1;
+  margin: 0;
+}
+.kind {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+}
+
+.dismiss {
+  flex: none;
+  min-height: var(--control-min-sm);
+  padding: var(--space-1) var(--space-3);
+  border-color: var(--color-on-ink);
+  background: transparent;
+  color: var(--color-on-ink);
+  font-size: var(--text-sm);
+}
+.dismiss:hover:not(:disabled) {
+  border-color: var(--color-on-ink);
+  background: var(--color-text-muted);
+}
+.dismiss:focus-visible {
+  outline-color: var(--color-on-ink);
+}

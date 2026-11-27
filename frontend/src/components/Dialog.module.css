@@ -1,0 +1,22 @@
+/* Shared look of Radix dialogs: the dim overlay and the raised panel (the review side sheet and the confirmations add
+   their own size and position). The only shadow in the app is here, on things that float over the page. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  background: var(--color-overlay);
+  animation: fade-in var(--motion-sheet) ease-out;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.panel {
+  position: fixed;
+  z-index: calc(var(--z-overlay) + 1);
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: var(--rule) solid var(--color-border-strong);
+  box-shadow: var(--shadow-overlay);
+}

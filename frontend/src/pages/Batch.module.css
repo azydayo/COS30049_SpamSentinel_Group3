@@ -1,0 +1,103 @@
+/* Batch triage page: the queue first (batch picker, counts, histogram, filters and table, export), then Add a batch,
+   and the delete dialog. Shared pieces come from styles/shared.module.css. */
+.lead {
+  composes: lead from '../styles/shared.module.css';
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.section h2 {
+  margin: 0;
+  font-size: var(--text-xl);
+}
+.card {
+  composes: sheet from '../styles/shared.module.css';
+}
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.grow {
+  flex: 1 1 var(--col-min-select);
+  min-width: 0;
+}
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.progress p {
+  margin: 0;
+}
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.summary p {
+  margin: 0;
+}
+/* Counts by label: large figures in the display face, words beside them. */
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+.counts strong {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  composes: muted from '../styles/shared.module.css';
+}
+.hint {
+  composes: muted from '../styles/shared.module.css';
+  margin: var(--space-1) 0 0;
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--col-min-filter), 100%), 1fr));
+  gap: var(--space-3);
+}
+.chip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: var(--rule-status) solid var(--color-accent);
+  background: var(--color-surface-2);
+}
+.chip button {
+  min-height: var(--control-min-sm);
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+.pager {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: var(--rule) solid var(--color-border);
+}
+.exports {
+  composes: row from '../styles/shared.module.css';
+}
+.empty {
+  composes: empty from '../styles/shared.module.css';
+}
+.alert {
+  composes: alert from '../styles/shared.module.css';
+}
+.dialog {
+  composes: dialog from '../styles/shared.module.css';
+}

@@ -1,0 +1,25 @@
+Derived from the Cresci-2017 and Cresci-2015 datasets ("The Fake Project"),
+released by the Institute of Informatics and Telematics of the Italian National
+Research Council (CNR), http://mib.projects.iit.cnr.it
+
+Cresci et al. (2017) The paradigm-shift of social spambots: Evidence, theories and
+tools for the arms race. WWW '17 Companion, 963-972.
+Cresci et al. (2015) Fame for sale: efficient detection of fake Twitter followers.
+Decision Support Systems, 80, 56-71.
+
+LIABILITY DISCLAIMER (from the original archive)
+The information included in the files stored in this archive are released FOR
+RESEARCH PURPOSES ONLY. Any improper use or abuse of the released data can be
+prosecuted in accordance with the laws in force. Any redistribution without this
+disclaimer can be considered for prosecution in accordance with the laws in force.
+
+SOCIAL HONEYPOT (Caverlee-2011)
+Lee, K., Eoff, B.D. and Caverlee, J. (2011) Seven months with the devils: a long-term study of content
+polluters on Twitter. ICWSM 2011. Used for academic research only.
+
+FOX8-23
+Yang, K.-C. and Menczer, F. (2024) Anatomy of an AI-powered malicious social botnet. Journal of
+Quantitative Description: Digital Media, 4. Released on Zenodo under CC BY 4.0.
+
+This package holds numeric features computed from those datasets. It holds no tweets, names, screen
+names or account IDs. Check each source's own terms before any reuse.

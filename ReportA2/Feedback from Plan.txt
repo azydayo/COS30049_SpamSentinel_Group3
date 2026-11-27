@@ -1,0 +1,49 @@
+1), Professional Standards in Organization and Writing: The project management plan should be well-organized, professionally written, and free of grammatical errors. This involves a clear structure and logical flow of information.
+
+Comments
+Some formats need to be more consistent across different sections.
+Some layout errors in the report need to be corrected.
+
+0.5 / 1 pts
+
+2) Reference Quality: All references should be appropriately numbered, correctly cited in the text, and fully detailed in the reference list according to the Harvard citation style. Ensure that all sources are relevant, accurately represented, and contribute substantively to the content of the document.
+
+Comments
+Many of the references provided are 10 years or older.
+One-third of the supply has come within the last 7 years.
+0.5 / 1 pts
+
+
+3) Understanding of Project Requirements: Demonstrate a comprehensive understanding of the project requirements
+1 / 1 pts
+Comments
+Note: This is a report document, not a research paper. Some of the content may be more suitable for a research project than for a report assignment.
+
+4) Scope Management (Project Scope, WBS): Clear definition of project scope, and detailed Work Breakdown Structure with WBS dictionary
+
+Comments
+The project scope needs to focus more on the project itself—rather than the assignment—and requires greater detail.
+
+1 / 2 pts
+
+5) Time Management (Gantt Chart): Well-organized Gantt chart showing the development schedule, and critical path analysis.
+
+2/2
+
+6) Risk Management: Comprehensive Risk Register and Plan with identified risks and mitigation strategies.
+2/2 pts
+
+8) Monitor and Control (Changes Control): Effective strategies for monitoring progress and controlling changes.
+
+1/1 pts
+9) Closure Plan: Clearly defined criteria for project acceptance and closure.
+1 / 1 pts
+10) Project Design: User-friendly design of the prototype, and proper usability principles have been followed.
+Comments
+should provide a description and explanation for each image alongside the image itself, rather than separating the two parts.
+The evidence provided needs to be clearer, and there are formatting/layout errors in Table 24.
+2/3 pts
+
+11) Communication Plan: Documentation of minutes for each weekly team meeting, showing effective communication and progress tracking.
+
+1 / 1 pts

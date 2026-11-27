@@ -1,0 +1,46 @@
+\section{Machine Learning Model Selection}
+
+Models were judged on four criteria, in order: macro-F1 and TPR on unseen sources, stability across samples, whether the moderator can have the prediction explained, and cost to run. Table~\ref{tab:models} shows the families considered.
+
+\begin{table}[ht]
+\centering\small
+\caption{Methods considered}\label{tab:models}
+\begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}p{0.33\textwidth} >{\raggedright\arraybackslash}X@{}}
+  \toprule
+  \textbf{Type} & \textbf{Methods} & \textbf{Purpose and rationale} \\
+  \midrule
+  Classification & Random Forest, Gradient Boosting, Logistic Regression, Decision Tree, Naive Bayes, RIPPER & Spam or genuine: PRISMO's classifiers and a linear baseline \\
+  Feature selection & GA, PSO, SA (PRISMO) & A smaller input set for moderators \\
+  Clustering & K-Means, Gaussian Mixture, HDBSCAN & Group accounts into likely campaigns for triage, with no labels \\
+  Anomaly detection & Isolation Forest & Flag unusual accounts without needing spam examples \\
+  Text and LLM & RoBERTa encoder, QLoRA Qwen2.5-3B & Read the tweets, which numeric features cannot do \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+Regression was not used, because the project has no natural continuous target and an invented one would add nothing.
+
+\needspace{4\baselineskip}
+\textbf{Preliminary comparisons} ruled out several options:
+\begin{itemize}[nosep]
+  \item \textbf{Decision Tree} once scored 0.84 on unseen Cresci, but across 80\% training samples it ranged from 0.44 to 0.83, against 0.52 to 0.53 for Random Forest.
+  \item \textbf{Naive Bayes} reached only about 0.74 within Cresci, because skewed counts break its assumptions.
+  \item \textbf{Zero-shot LLM} scored below chance (AUC 0.43). A prompt check found no bug, so fine-tuning was needed.
+\end{itemize}
+
+\textbf{Tuning.} Randomised search was run on Random Forest, Gradient Boosting and Logistic Regression. Its folds held out a whole source, and the test source was never available. Tuning rarely helped. Random Forest on Honeypot fell from 0.71 to 0.68, and defaults were usually as good or better. Defaults were kept wherever tuning showed no gain.
+
+\section{Implementation}
+
+\subsection{Technical Implementation}
+
+The code is written in Python 3.12 as a library (\texttt{ml/spamsentinel\_ml}) with separate entry-point scripts. It uses pandas and NumPy for data, scikit-learn for classical models and clustering, wittgenstein for RIPPER, SHAP for explanations \parencite{lundberg2017unified} and matplotlib for figures. The text models use PyTorch, Transformers and PEFT. No template code was used; the pretrained starting points are \texttt{twitter-roberta-base} \parencite{loureiro2022timelms} and Qwen2.5-3B \parencite{yang2024qwen}. Tests in \texttt{ml/tests} confirm that no test rows reach tuning or feature selection.
+
+The project was challenging for three reasons:
+\begin{itemize}[nosep]
+  \item \textbf{Wrangling.} Three differently structured datasets and 11 profile sets had to share one schema without inventing values.
+  \item \textbf{Hardware.} QLoRA \parencite{dettmers2023qlora} on one 8~GB laptop GPU limited training to samples of at most 7,823 accounts. Driver resets and memory that was not released required checkpoints and separate processes for training and scoring.
+  \item \textbf{Run time.} The PRISMO stress test took about 12 hours on the CPU, so it can resume after an interruption.
+\end{itemize}
+
+Three decisions changed from the Plan. The headline measure moved from within-dataset F1 to LODO. PRISMO's data was replaced, as explained above. The Plan also expected a PRISMO feature set as the final model, but the evidence below does not support that.

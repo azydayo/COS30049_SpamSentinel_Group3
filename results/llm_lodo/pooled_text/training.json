@@ -1,0 +1,39 @@
+{
+  "train_seconds": 9653.473738900007,
+  "updates": 489,
+  "n_train": 7823,
+  "resumed_from_update": 0,
+  "sources": [
+    "cresci",
+    "honeypot",
+    "fox8"
+  ],
+  "config": {
+    "model_name": "Qwen/Qwen2.5-3B-Instruct",
+    "max_length": 512,
+    "max_tweets": 10,
+    "max_tweet_chars": 200,
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ],
+    "lr": 0.0002,
+    "epochs": 1,
+    "batch_size": 2,
+    "grad_accum": 8,
+    "warmup_ratio": 0.05,
+    "train_limit": null,
+    "seed": 42,
+    "use_numbers": false,
+    "system_prompt": "You are a trust and safety analyst. Decide whether a social media account is a spam account (fake, automated or promotional spam) or a genuine account run by a real person. Answer with exactly one word: spam or genuine.",
+    "few_shot": []
+  }
+}

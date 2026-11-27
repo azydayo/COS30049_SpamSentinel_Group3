@@ -1,0 +1,107 @@
+{
+  "seed": 303,
+  "n_candidates": 48,
+  "n_train": 18974,
+  "fs4": [
+    "urls_per_tweet_max",
+    "chars_per_tweet_median",
+    "frac_tweets_with_url",
+    "frac_tweets_with_mention",
+    "frac_retweets",
+    "frac_tweets_with_spam_word",
+    "n_tweets_collected",
+    "followers_count",
+    "followees_count",
+    "statuses_count",
+    "account_age_days",
+    "tweets_per_day_recent",
+    "inter_tweet_hours_min",
+    "inter_tweet_hours_median"
+  ],
+  "priority_1": [
+    "frac_retweets",
+    "frac_tweets_with_spam_word",
+    "n_tweets_collected",
+    "followees_count",
+    "statuses_count",
+    "account_age_days",
+    "inter_tweet_hours_min"
+  ],
+  "priority_2": [
+    "urls_per_tweet_max",
+    "chars_per_tweet_median",
+    "frac_tweets_with_url",
+    "frac_tweets_with_mention",
+    "followers_count",
+    "tweets_per_day_recent",
+    "inter_tweet_hours_median"
+  ],
+  "fs4_fitness_f1": 0.9506418328752679,
+  "GA": {
+    "features": [
+      "urls_per_tweet_max",
+      "chars_per_tweet_max",
+      "chars_per_tweet_median",
+      "frac_tweets_with_url",
+      "frac_retweets",
+      "frac_tweets_with_spam_word",
+      "n_tweets_collected",
+      "distinct_mentions_per_tweet",
+      "followers_count",
+      "followees_count",
+      "statuses_count",
+      "account_age_days",
+      "tweets_per_day_recent",
+      "inter_tweet_hours_min",
+      "inter_tweet_hours_median"
+    ],
+    "macro_f1": 0.9529382560999883,
+    "seconds": 572.0372643999981
+  },
+  "PSO": {
+    "features": [
+      "hashtags_per_tweet_min",
+      "mentions_per_tweet_max",
+      "chars_per_tweet_median",
+      "words_per_tweet_max",
+      "digits_per_tweet_max",
+      "frac_tweets_with_url",
+      "frac_tweets_with_mention",
+      "frac_retweets",
+      "frac_tweets_with_spam_word",
+      "n_tweets_collected",
+      "followees_count",
+      "follower_followee_ratio",
+      "statuses_count",
+      "account_age_days",
+      "inter_tweet_hours_max",
+      "inter_tweet_hours_min"
+    ],
+    "macro_f1": 0.9503569466477706,
+    "seconds": 777.6577188999981
+  },
+  "SA": {
+    "features": [
+      "urls_per_tweet_max",
+      "urls_per_tweet_min",
+      "urls_per_tweet_mean",
+      "urls_per_tweet_median",
+      "mentions_per_tweet_min",
+      "digits_per_tweet_min",
+      "frac_tweets_with_mention",
+      "frac_retweets",
+      "frac_tweets_with_spam_word",
+      "n_tweets_collected",
+      "followers_count",
+      "followees_count",
+      "statuses_count",
+      "account_age_days",
+      "tweets_per_day_recent",
+      "inter_tweet_hours_min",
+      "inter_tweet_hours_median",
+      "has_description"
+    ],
+    "macro_f1": 0.9528916514953246,
+    "seconds": 608.5410828999957
+  }
+}

@@ -1,0 +1,112 @@
+\subsection{Implementation Evaluation}
+
+\subsubsection*{Reproducing and stress-testing PRISMO}
+
+PRISMO's main claim holds on every dataset: selection removes most features and shortens build time without losing accuracy (Table~\ref{tab:prismo}).
+
+\begin{table}[ht]
+\centering\small
+\caption{PRISMO with Random Forest, 10-fold cross-validation}\label{tab:prismo}
+\begin{tabularx}{\textwidth}{@{}X c c c r r c@{}}
+  \toprule
+  \textbf{Dataset} & \textbf{Features} & \textbf{Acc.\ full} & \textbf{Acc.\ FS4} & \textbf{ms full} & \textbf{ms FS4} & \textbf{Stability} \\
+  \midrule
+  Paper \parencite{agrawal2018prismo} & 62 $\to$ 19 & 0.882 & 0.883 & 1,240 & 620 & -- \\
+  Cresci & 64 $\to$ 11 & 0.990 & 0.990 & 2,367 & 971 & 0.16 \\
+  Honeypot & 48 $\to$ 13 & 0.925 & 0.926 & 3,284 & 1,306 & 0.35 \\
+  Pooled & 48 $\to$ 13 & 0.953 & 0.952 & 3,993 & 2,275 & 0.39 \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+The stress test adds two limits the paper did not examine. First, the selected features are unstable. The stability column is the mean Jaccard overlap across five seeds, and on Cresci no feature survived every seed. Second, the savings do not carry over. A Cresci-chosen set lowered Random Forest on Honeypot from 0.72 to 0.56. In the other direction, a Honeypot-chosen set raised Cresci from 0.51 to 0.64 on average, but ranged from 0.49 to 0.83 by seed. PRISMO is thus reproducible as a compression method, but not as a way to find lasting spam signals.
+
+\subsubsection*{Performance on unseen sources}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{report_generalisation.png}
+  \caption{Macro-F1 using no-time features. Blue: held-out accounts from a source used in training. Orange: the source was left out of training. Numbers label the orange points.}\label{fig:lodo}
+\end{figure}
+
+Figure~\ref{fig:lodo} is the project's main result. With a known source, all three models clear the 0.85 target, and the tree models lead on Cresci and Honeypot, where the confidence intervals do not overlap. On an unseen source every model falls, and the ranking changes. Logistic regression holds up best on Cresci and fox8, while the tree models collapse to a TPR near zero on fox8. On Honeypot, the trees' macro-F1 is higher, yet logistic regression has the best AUC (0.88 against 0.85 and 0.86). This suggests it ranks accounts well but its threshold shifts between sources. Exact McNemar tests found every logistic regression comparison on unseen data significant ($p<0.001$). Isotonic calibration did not fix the shift: Honeypot rose from 0.59 to 0.66, but fox8 fell from 0.66 to 0.57.
+
+An unexpected outcome is that including time features makes logistic regression look better on fox8 (0.89 against 0.66). Since fox8's humans come from older benchmarks, this gain is likely an artefact of collection and was rejected rather than reported as success. Leaving out one spambot family at a time tells the same story as leaving out a source: Random Forest caught only 0.1\% of \texttt{social\_spambots\_2}, while logistic regression caught 61\%.
+
+\subsubsection*{Clustering and anomaly detection}
+
+\begin{table}[ht]
+\centering\small
+\caption{Clustering of 18,974 accounts on 48 features, without labels}\label{tab:clusters}
+\begin{tabularx}{\textwidth}{@{}X c c c c@{}}
+  \toprule
+  \textbf{Method} & \textbf{Clusters} & \textbf{Noise} & \textbf{ARI (family)} & \textbf{Purity (spam label)} \\
+  \midrule
+  K-Means, $k=2$ & 2 & 0\% & 0.08 & 0.62 \\
+  K-Means, $k=11$ & 11 & 0\% & 0.26 & 0.77 \\
+  Gaussian Mixture & 2 & 0\% & 0.00 & 0.56 \\
+  HDBSCAN \parencite{campello2013density} & 5 & 76\% & 0.99 & 1.00 \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:clusters} shows that centroid methods do not recover spam on their own. HDBSCAN finds near-perfect groups, but labels 76\% of accounts as noise. These two facts fit a triage role: a dense cluster is probably a coordinated campaign that a moderator could review at once, while most accounts still need the classifier. Isolation Forest \parencite{liu2008isolation}, trained only on genuine accounts, was strong on simple spam (traditional spambots AUC 0.94, Honeypot 0.83) and failed on imitators (\texttt{social\_spambots\_1} 0.47).
+
+\subsubsection*{Text and LLM models}
+
+Table~\ref{tab:llm} tests the two text models on unseen data and on an adversarial test, in which a local LLM rewrote the tweets of 194 test spam accounts to sound human.
+
+\begin{table}[ht]
+\centering\small
+\caption{Text models trained on Cresci unless stated (macro-F1; TPR before and after rewriting). $^{*}$Source used in training, scored on held-out accounts}\label{tab:llm}
+\begin{tabularx}{\textwidth}{@{}X c c c c@{}}
+  \toprule
+  \textbf{Model} & \textbf{Cresci} & \textbf{Honeypot} & \textbf{fox8} & \textbf{Rewriting TPR} \\
+  \midrule
+  RoBERTa encoder (text) & 0.94$^{*}$ & 0.68 & 0.32 & 0.97 $\to$ 0.62 \\
+  QLoRA, text only & 0.92$^{*}$ & 0.68 & 0.32 & 0.96 $\to$ 0.91 \\
+  QLoRA, text and numbers & 0.98$^{*}$ & 0.82 & 0.31 & 0.98 $\to$ 0.98 \\
+  QLoRA, Cresci + Honeypot (text) & 0.93$^{*}$ & 0.79$^{*}$ & 0.32 & 0.97 $\to$ 0.92 \\
+  QLoRA, all three sources (text) & 0.92$^{*}$ & 0.79$^{*}$ & 0.97$^{*}$ & 0.97 $\to$ 0.95 \\
+  Random Forest, FS4 (numbers) & 0.99$^{*}$ & 0.72 & 0.33 & 0.98 $\to$ 0.98 \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+Three findings stand out. Text models trained on older spam mostly miss LLM-written bots: on fox8, TPR was at most 0.01 for the encoder and QLoRA, whether trained on Cresci alone or with Honeypot. The exception is an encoder trained on Honeypot alone (TPR 0.45, macro-F1 0.63), so the training source matters. Once fox8 joins the training data, QLoRA scores 0.97, but this is weak evidence, because fox8's humans come from older benchmarks. The QLoRA LLM was also far more robust to rewriting than the encoder, and the text-only variant shows this is not just the numbers in its prompt, as its TPR fell by at most 0.05. Finally, the numeric Random Forest ignores rewriting almost completely, because the attack changes words rather than account behaviour and rewrites at most 20 of the up to 200 tweets behind its features.
+
+\subsubsection*{Final model against the objectives}
+
+The final model was chosen by a rule set before the final comparison: reach 0.85 macro-F1 on held-out accounts from every known source, then have the highest mean macro-F1 across left-out sources. All five candidates passed the first test. On the second, default logistic regression (0.67) beat its tuned form (0.64), Random Forest (0.54), gradient boosting (0.52) and an average of logistic regression and gradient boosting (0.51). It uses 38 features: the no-time set without \texttt{n\_tweets\_collected}. Because unseen-source scores picked the winner, its own are slightly optimistic.
+
+\begin{table}[ht]
+\centering\small
+\caption{Final model: logistic regression, 38 features}\label{tab:final}
+\begin{tabularx}{\textwidth}{@{}X c c c c c@{}}
+  \toprule
+  \textbf{Tested on} & \textbf{Accuracy} & \textbf{Macro-F1 (95\% CI)} & \textbf{TPR} & \textbf{TNR} & \textbf{AUC} \\
+  \midrule
+  Cresci, known & 0.946 & 0.940 (0.928--0.951) & 0.950 & 0.937 & 0.981 \\
+  fox8, known & 0.932 & 0.932 (0.908--0.954) & 0.969 & 0.895 & 0.966 \\
+  Honeypot, known & 0.882 & 0.882 (0.875--0.889) & 0.899 & 0.865 & 0.947 \\
+  \midrule
+  Cresci, unseen & 0.783 & 0.775 (0.766--0.783) & 0.736 & 0.875 & 0.865 \\
+  fox8, unseen & 0.667 & 0.645 (0.626--0.664) & 0.420 & 0.913 & 0.876 \\
+  Honeypot, unseen & 0.647 & 0.593 (0.588--0.598) & 0.977 & 0.293 & 0.891 \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+This choice has costs (Table~\ref{tab:final}). On known sources, the tree models score higher (0.92 to 0.98), and Random Forest also beats it on unseen Honeypot (0.76). There it flags 71\% of genuine accounts, so it would need a new threshold before use in a similar community. In return, logistic regression is the only model type above 0.5 on every unseen source. Replaying the saved rewrites barely moved its TPR (0.95 to 0.94), although this attack only asked for human-sounding text and did not target its features. It also trains in 0.1~s and scores 1,000 accounts in under 0.01~s on a CPU, while QLoRA needs about a second per account on a GPU.
+
+SHAP ranks two mention features first (distinct mentions per tweet and the share of tweets with a mention), followed by \texttt{statuses\_count}. Mention features are also among those that flip between sources, which helps explain the fall on unseen data. The review band (probabilities from 0.35 to 0.65) catches about a third of errors on held-out accounts (345 of 1,068) while covering 5--9\% of each source, so moderators cannot treat a confident score as a correct one.
+
+The 0.85 target is met for known sources and is not met for unseen ones. The TPR target is met on known sources, while unseen sources range from 0.98 to 0.42. The user study questions in the Plan (RQ2--RQ5) depend on the web application and remain for Assignment~3.
+
+\section{Conclusion}
+
+SpamSentinel reproduces PRISMO's central claim, with up to 83\% fewer features and shorter build times at no loss of accuracy. Beyond a single dataset, however, a Random Forest scoring 0.99 within Cresci falls to 0.33 on an unseen source, because most spam signals are specific to where the data came from. This confirms the warning of \textcite{hays2023simplistic} on a new combination of datasets, and shows that models trained on older spam can miss most ChatGPT-driven bots.
+
+For moderators, this means a detector's score should be treated as a starting point. The practical design is therefore a simple classifier that holds up best on new sources, an explanation with each score, a review band, and clustering for campaign triage.
+
+The main limitations are the fox8 human accounts, labels that differ by source, and small LLM training samples imposed by the hardware. Future work should retrain on rewritten spam, add newer labelled data, adapt decision thresholds to each new community, and measure in the user study whether explanations help moderators catch the model's mistakes.

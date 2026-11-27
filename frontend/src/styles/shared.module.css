@@ -1,0 +1,161 @@
+/* Page pieces shared by every page, pulled into page modules with `composes`: the sheet (a work surface), the lead
+   paragraph, alerts and notes, the empty state, scrolling table regions and the dense data table. */
+
+/* A work surface on the paper: a rule, not a shadow. */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border: var(--rule) solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.sheet > h2,
+.sheet > h3 {
+  margin: 0;
+}
+.sheet > p {
+  margin: 0;
+}
+@media (max-width: 30rem) {
+  .sheet {
+    padding: var(--space-4);
+  }
+}
+
+.lead {
+  max-width: var(--measure);
+  margin-bottom: var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+/* Errors: what happened and what to do, in the error colour with a rule on the left. */
+.alert {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: var(--rule-status) solid var(--color-danger);
+  border-radius: var(--radius-xs);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  font-weight: var(--weight-medium);
+}
+.alert > * {
+  font-weight: var(--weight-regular);
+}
+
+.warn {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: var(--rule-status) solid var(--color-warn);
+  border-radius: var(--radius-xs);
+  background: var(--color-warn-bg);
+  color: var(--color-warn);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.ok {
+  margin: 0;
+  color: var(--color-ok);
+  font-weight: var(--weight-medium);
+}
+
+/* A side note: inset paper with a rule. */
+.note {
+  margin: 0;
+  max-width: var(--measure);
+  padding: var(--space-3) var(--space-4);
+  border-left: var(--rule-status) solid var(--color-border-strong);
+  background: var(--color-surface-2);
+  font-size: var(--text-sm);
+}
+
+/* Nothing here yet: says what to do next. */
+.empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: var(--rule) dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+}
+.empty > * {
+  margin: 0;
+}
+
+/* A table wider than the screen scrolls inside its own labelled region, never the page. The region is positioned so
+   visually hidden text in the table (absolutely positioned) is clipped with it instead of widening the page. */
+.scroll {
+  position: relative;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  font-size: var(--text-sm);
+}
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--rule) solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+}
+.table thead th {
+  border-bottom-color: var(--color-border-strong);
+}
+.table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.table th:first-child,
+.table td:first-child {
+  padding-left: 0;
+}
+.table th:last-child,
+.table td:last-child {
+  padding-right: 0;
+}
+.table button {
+  min-height: var(--control-min-sm);
+  white-space: nowrap;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-sm);
+}
+.num,
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Centered confirmation dialog (delete a batch, switch the model). */
+.dialog {
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(var(--dialog-width), calc(100vw - var(--space-6)));
+  padding: var(--space-5);
+  transform: translate(-50%, -50%);
+  border-radius: var(--radius-md);
+}
+.dialog h2,
+.dialog p {
+  margin: 0;
+}

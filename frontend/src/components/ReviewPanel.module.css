@@ -1,0 +1,106 @@
+/* Review side sheet: slides in from the right (unless reduced motion is asked for), fills the width on phones. */
+.sheet {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(var(--sheet-width), 100vw);
+  padding: var(--space-5);
+  overflow-y: auto;
+  border-width: 0 0 0 var(--rule-strong);
+  border-color: var(--color-ink);
+  animation: slide-in var(--motion-sheet) var(--ease-out);
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(var(--motion-sheet-distance));
+    opacity: 0;
+  }
+}
+.sheet form {
+  display: flex;
+  flex-direction: column;
+}
+.title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-xl);
+  overflow-wrap: anywhere;
+}
+.muted {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+}
+.countLow {
+  margin: var(--space-1) 0 var(--space-3);
+  color: var(--color-warn);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+.countLow:empty {
+  margin: 0;
+}
+.scoreLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-3);
+}
+.score {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+.reason {
+  margin: var(--space-4) 0;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  border: 0;
+}
+.group legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+}
+/* Each decision is a full-width row; the chosen one gets the ink rule. */
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--rule) solid var(--color-border);
+  border-left-width: var(--rule-status);
+  border-radius: var(--radius-sm);
+  font-weight: var(--weight-regular);
+  cursor: pointer;
+}
+.option:hover {
+  background: var(--color-surface-2);
+}
+.option:has(input:checked) {
+  border-color: var(--color-ink);
+  background: var(--color-surface-2);
+}
+.option input {
+  flex: none;
+  margin-top: var(--space-1);
+}
+.alert {
+  composes: alert from '../styles/shared.module.css';
+  margin-top: var(--space-3);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}

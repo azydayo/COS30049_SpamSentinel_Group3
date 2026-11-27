@@ -1,0 +1,97 @@
+{
+  "seed": 42,
+  "n_candidates": 64,
+  "n_train": 7151,
+  "fs4": [
+    "hashtags_per_tweet_min",
+    "chars_per_tweet_mean",
+    "chars_per_tweet_median",
+    "retweets_received_per_tweet_max",
+    "frac_replies",
+    "frac_tweets_with_spam_word",
+    "followers_count",
+    "inter_tweet_hours_max",
+    "default_profile",
+    "default_profile_image",
+    "description_length"
+  ],
+  "priority_1": [
+    "retweets_received_per_tweet_max",
+    "frac_replies",
+    "frac_tweets_with_spam_word"
+  ],
+  "priority_2": [
+    "hashtags_per_tweet_min",
+    "chars_per_tweet_mean",
+    "chars_per_tweet_median",
+    "followers_count",
+    "inter_tweet_hours_max",
+    "default_profile",
+    "default_profile_image",
+    "description_length"
+  ],
+  "fs4_fitness_f1": 0.988785456184918,
+  "GA": {
+    "features": [
+      "chars_per_tweet_mean",
+      "digits_per_tweet_mean",
+      "retweets_received_per_tweet_max",
+      "frac_tweets_with_mention",
+      "frac_replies",
+      "frac_tweets_with_spam_word",
+      "followers_count",
+      "followees_count",
+      "statuses_count",
+      "tweets_per_day_recent",
+      "default_profile",
+      "description_length"
+    ],
+    "macro_f1": 0.9901958380656879,
+    "seconds": 318.0610134999988
+  },
+  "PSO": {
+    "features": [
+      "hashtags_per_tweet_min",
+      "chars_per_tweet_median",
+      "retweets_received_per_tweet_max",
+      "retweets_received_per_tweet_median",
+      "frac_replies",
+      "frac_tweets_with_spam_word",
+      "frac_third_party_client",
+      "n_tweets_collected",
+      "favourites_count",
+      "listed_count",
+      "max_tweets_in_a_week",
+      "inter_tweet_hours_max",
+      "inter_tweet_hours_min",
+      "default_profile",
+      "default_profile_image",
+      "description_length",
+      "verified"
+    ],
+    "macro_f1": 0.988796962746964,
+    "seconds": 379.6673426999987
+  },
+  "SA": {
+    "features": [
+      "hashtags_per_tweet_min",
+      "mentions_per_tweet_min",
+      "chars_per_tweet_max",
+      "chars_per_tweet_mean",
+      "chars_per_tweet_median",
+      "words_per_tweet_max",
+      "retweets_received_per_tweet_max",
+      "frac_replies",
+      "frac_tweets_with_spam_word",
+      "n_distinct_sources",
+      "followers_count",
+      "inter_tweet_hours_max",
+      "inter_tweet_hours_median",
+      "default_profile_image",
+      "has_description",
+      "name_length"
+    ],
+    "macro_f1": 0.9897295694110998,
+    "seconds": 363.03985119999925
+  }
+}

@@ -1,0 +1,28 @@
+/* Brand mark: an ink tile holding the band (the shared band face from ReviewBand.module.css) and the needle. The
+   percentages are the mark's own proportions, the same drawing as public/favicon.svg. */
+.mark {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--brand-mark);
+  height: var(--brand-mark);
+  border-radius: var(--radius-sm);
+  background: var(--color-ink);
+}
+.band {
+  composes: bandFace from '../ReviewBand.module.css';
+  position: absolute;
+  top: 22%;
+  bottom: 22%;
+  left: 32%;
+  width: 36%;
+}
+.needle {
+  position: absolute;
+  top: 12%;
+  bottom: 12%;
+  left: 58%;
+  width: var(--needle-width);
+  border-radius: var(--radius-hair);
+  background: var(--color-on-ink);
+}

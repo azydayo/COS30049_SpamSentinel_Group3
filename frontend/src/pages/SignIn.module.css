@@ -1,0 +1,78 @@
+/* Sign in: the brand above a single sheet on the paper, centred on the page. */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: var(--space-4);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: var(--measure-narrow);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+}
+
+.card {
+  width: 100%;
+  max-width: var(--measure-narrow);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: var(--rule) solid var(--color-border);
+  border-top: var(--rule-strong) solid var(--color-ink);
+  border-radius: var(--radius-md);
+}
+.card h1 {
+  font-size: var(--text-xl);
+}
+.card button[type='submit'] {
+  width: 100%;
+}
+@media (max-width: 30rem) {
+  .card {
+    padding: var(--space-5) var(--space-4);
+  }
+}
+
+.lead {
+  color: var(--color-text-muted);
+}
+
+.field {
+  margin-bottom: var(--space-4);
+}
+
+.hint {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.formError {
+  composes: alert from '../styles/shared.module.css';
+  margin-bottom: var(--space-4);
+}
+
+.switch {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-muted);
+}
+
+.switch .linkButton,
+.switch .linkButton:hover:not(:disabled) {
+  min-height: 0;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  text-decoration: underline;
+}

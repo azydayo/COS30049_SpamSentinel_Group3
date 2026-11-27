@@ -1,0 +1,71 @@
+/* Add a batch: drop zone, check result, preview table and row problems. */
+.card {
+  composes: sheet from '../../styles/shared.module.css';
+}
+.hint {
+  composes: muted from '../../styles/shared.module.css';
+  margin: 0;
+  max-width: var(--measure);
+}
+.drop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: var(--rule) dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  transition: border-color var(--motion-fast) ease-out;
+}
+.drop label {
+  margin: 0;
+}
+.dragging {
+  border-style: solid;
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 var(--rule) var(--color-accent);
+}
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.okLine {
+  composes: ok from '../../styles/shared.module.css';
+}
+.badLine {
+  margin: 0;
+  color: var(--color-danger);
+  font-weight: var(--weight-medium);
+}
+.alert {
+  composes: alert from '../../styles/shared.module.css';
+}
+.errors {
+  max-height: var(--scroll-list-max);
+  margin: 0;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-5);
+  overflow-y: auto;
+  border: var(--rule) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+}
+.alert .errors {
+  margin-top: var(--space-2);
+}
+.scroll {
+  composes: scroll from '../../styles/shared.module.css';
+}
+.table {
+  composes: table from '../../styles/shared.module.css';
+  width: auto;
+  white-space: nowrap;
+}
+.table caption {
+  padding-bottom: var(--space-1);
+  text-align: left;
+  font-weight: var(--weight-medium);
+}

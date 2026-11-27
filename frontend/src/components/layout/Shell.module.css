@@ -1,0 +1,159 @@
+/* Signed-in layout: the sidebar sits on the paper with a strong rule, not a dark panel; the page is left aligned.
+   On phones the sidebar becomes a top bar. */
+.shell {
+  display: flex;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: var(--sidebar-width);
+  height: 100vh;
+  height: 100dvh;
+  flex-shrink: 0;
+  padding: var(--space-5) var(--space-3);
+  border-right: var(--rule-strong) solid var(--color-ink);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-display);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-left: var(--rule-status) solid transparent;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  text-decoration: none;
+}
+.link:hover {
+  background: var(--color-surface-2);
+}
+.active {
+  border-left-color: var(--color-accent);
+  background: var(--color-surface);
+  font-weight: var(--weight-bold);
+}
+
+.account {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding: var(--space-3) var(--space-2) 0;
+  border-top: var(--rule) solid var(--color-border);
+}
+.user {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.main {
+  width: 100%;
+  max-width: var(--content-max);
+  padding: var(--space-6) var(--space-6) var(--space-7);
+}
+.main:focus {
+  outline: none;
+}
+
+/* Phones and small tablets: the sidebar becomes a top bar (brand and Sign out on one line, the links below it) so the
+   page keeps its width. */
+@media (max-width: 48rem) {
+  .shell {
+    flex-direction: column;
+  }
+  .sidebar {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'brand account'
+      'nav nav';
+    align-items: center;
+    width: auto;
+    height: auto;
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3) var(--space-4) 0;
+    border-right: 0;
+    border-bottom: var(--rule-strong) solid var(--color-ink);
+  }
+  .brand {
+    grid-area: brand;
+    padding: 0;
+  }
+  .sidebar > nav {
+    grid-area: nav;
+  }
+  .nav {
+    flex-flow: row wrap;
+    gap: 0 var(--space-1);
+  }
+  .link {
+    padding: var(--space-2) var(--space-2);
+    border-bottom: var(--rule-status) solid transparent;
+    border-left: 0;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  }
+  .active {
+    border-bottom-color: var(--color-accent);
+  }
+  .account {
+    grid-area: account;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: 0;
+    padding: 0;
+    border-top: 0;
+  }
+  .user .muted {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .account button {
+    min-height: var(--control-min-sm);
+    padding: var(--space-1) var(--space-3);
+  }
+  .main {
+    padding: var(--space-4) var(--space-4) var(--space-7);
+  }
+}

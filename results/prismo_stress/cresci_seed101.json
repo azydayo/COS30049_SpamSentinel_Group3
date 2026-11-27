@@ -1,0 +1,91 @@
+{
+  "seed": 101,
+  "n_candidates": 64,
+  "n_train": 7151,
+  "fs4": [
+    "retweets_received_per_tweet_max",
+    "n_distinct_sources",
+    "followers_count",
+    "favourites_count",
+    "account_age_days",
+    "inter_tweet_hours_median",
+    "default_profile"
+  ],
+  "priority_1": [
+    "followers_count",
+    "account_age_days"
+  ],
+  "priority_2": [
+    "retweets_received_per_tweet_max",
+    "n_distinct_sources",
+    "favourites_count",
+    "inter_tweet_hours_median",
+    "default_profile"
+  ],
+  "fs4_fitness_f1": 0.9884977018864943,
+  "GA": {
+    "features": [
+      "urls_per_tweet_max",
+      "mentions_per_tweet_median",
+      "digits_per_tweet_min",
+      "retweets_received_per_tweet_max",
+      "frac_replies",
+      "frac_third_party_client",
+      "n_distinct_sources",
+      "followers_count",
+      "followees_count",
+      "account_age_days",
+      "tweets_per_day_lifetime",
+      "max_tweets_in_a_day",
+      "screen_name_digits"
+    ],
+    "macro_f1": 0.9911352070461271,
+    "seconds": 245.51402929999676
+  },
+  "PSO": {
+    "features": [
+      "hashtags_per_tweet_min",
+      "hashtags_per_tweet_median",
+      "urls_per_tweet_min",
+      "mentions_per_tweet_max",
+      "chars_per_tweet_min",
+      "chars_per_tweet_median",
+      "words_per_tweet_mean",
+      "retweets_received_per_tweet_max",
+      "frac_tweets_with_url",
+      "frac_retweets",
+      "followers_count",
+      "favourites_count",
+      "listed_count",
+      "account_age_days",
+      "max_tweets_in_a_week",
+      "inter_tweet_hours_median",
+      "default_profile",
+      "has_description",
+      "description_length",
+      "name_length",
+      "geo_enabled"
+    ],
+    "macro_f1": 0.9900496901315234,
+    "seconds": 398.20496950000233
+  },
+  "SA": {
+    "features": [
+      "mentions_per_tweet_mean",
+      "chars_per_tweet_mean",
+      "words_per_tweet_median",
+      "digits_per_tweet_max",
+      "digits_per_tweet_mean",
+      "retweets_received_per_tweet_mean",
+      "retweets_received_per_tweet_median",
+      "n_distinct_sources",
+      "followers_count",
+      "favourites_count",
+      "account_age_days",
+      "inter_tweet_hours_median",
+      "default_profile"
+    ],
+    "macro_f1": 0.990050484614679,
+    "seconds": 349.0327851000002
+  }
+}

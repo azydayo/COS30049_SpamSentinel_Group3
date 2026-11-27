@@ -1,0 +1,67 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Raw datasets (academic-use licence; download with ml/scripts/download_data.py)
+data/raw/
+data/interim/
+
+# LLM extension artefacts (large)
+
+# Derived files that hold tweet text (same licence as the raw data)
+data/processed/*.parquet
+results/adversarial_rewrites.jsonl
+
+# Built submission ZIP
+submission/
+
+# Node
+node_modules/
+dist/
+
+# LaTeX build files
+Plan/*.aux
+Plan/*.log
+Plan/*.out
+Plan/*.toc
+Plan/*.bbl
+Plan/*.bcf
+Plan/*.blg
+Plan/*.run.xml
+Plan/*.lof
+Plan/*.lot
+Plan/*.fls
+Plan/*.fdb_latexmk
+Plan/*.synctex.gz
+ReportA2/*.aux
+ReportA2/*.log
+ReportA2/*.out
+ReportA2/*.toc
+ReportA2/*.bbl
+ReportA2/*.bcf
+ReportA2/*.blg
+ReportA2/*.run.xml
+
+# Added for the GitHub copy: these hold real account IDs or are too large for GitHub
+data/processed/*.csv
+!data/processed/data_dictionary.csv
+results/llm_lodo/*/*.csv
+models/*_checkpoint/
+models/**/*.safetensors
+
+# A3 web app
+.venv/
+backend/app.db
+.env
+frontend/node_modules/
+frontend/dist/
+
+# Local tool settings (never commit)
+.claude/
+.agents/
+CLAUDE.md
+skills-lock.json
+.superpowers/

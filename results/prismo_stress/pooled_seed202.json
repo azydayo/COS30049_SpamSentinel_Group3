@@ -1,0 +1,93 @@
+{
+  "seed": 202,
+  "n_candidates": 48,
+  "n_train": 18974,
+  "fs4": [
+    "mentions_per_tweet_median",
+    "words_per_tweet_min",
+    "frac_tweets_with_url",
+    "frac_tweets_with_spam_word",
+    "n_tweets_collected",
+    "distinct_mentions_per_tweet",
+    "followers_count",
+    "followees_count",
+    "statuses_count",
+    "account_age_days"
+  ],
+  "priority_1": [
+    "frac_tweets_with_spam_word",
+    "n_tweets_collected",
+    "distinct_mentions_per_tweet",
+    "followees_count",
+    "statuses_count",
+    "account_age_days"
+  ],
+  "priority_2": [
+    "mentions_per_tweet_median",
+    "words_per_tweet_min",
+    "frac_tweets_with_url",
+    "followers_count"
+  ],
+  "fs4_fitness_f1": 0.948350339799485,
+  "GA": {
+    "features": [
+      "words_per_tweet_max",
+      "frac_tweets_with_url",
+      "frac_tweets_with_hashtag",
+      "frac_retweets",
+      "frac_tweets_with_spam_word",
+      "n_tweets_collected",
+      "distinct_mentions_per_tweet",
+      "followers_count",
+      "followees_count",
+      "statuses_count",
+      "account_age_days",
+      "inter_tweet_hours_median"
+    ],
+    "macro_f1": 0.9523320035543389,
+    "seconds": 496.97110769999927
+  },
+  "PSO": {
+    "features": [
+      "urls_per_tweet_min",
+      "mentions_per_tweet_min",
+      "mentions_per_tweet_median",
+      "chars_per_tweet_min",
+      "chars_per_tweet_median",
+      "words_per_tweet_min",
+      "words_per_tweet_mean",
+      "digits_per_tweet_min",
+      "frac_tweets_with_spam_word",
+      "n_tweets_collected",
+      "distinct_mentions_per_tweet",
+      "followees_count",
+      "statuses_count",
+      "account_age_days",
+      "inter_tweet_hours_max"
+    ],
+    "macro_f1": 0.9502006863750377,
+    "seconds": 748.5848069999993
+  },
+  "SA": {
+    "features": [
+      "hashtags_per_tweet_max",
+      "hashtags_per_tweet_mean",
+      "mentions_per_tweet_median",
+      "chars_per_tweet_max",
+      "words_per_tweet_min",
+      "digits_per_tweet_max",
+      "frac_tweets_with_url",
+      "frac_tweets_with_spam_word",
+      "n_tweets_collected",
+      "distinct_mentions_per_tweet",
+      "followers_count",
+      "followees_count",
+      "statuses_count",
+      "account_age_days",
+      "max_tweets_in_a_day",
+      "max_tweets_in_a_week"
+    ],
+    "macro_f1": 0.9516017859559573,
+    "seconds": 700.7796888000012
+  }
+}

@@ -1,0 +1,20 @@
+# Conda environment for the whole A2 pipeline.
+#   Set PYTHONNOUSERSITE=1 first (see README), or pip can remove packages from your user site.
+#   conda env create -f environment.yml
+#   conda activate spamsentinel
+# Package versions are pinned in the two requirements files, so conda and pip installs match.
+# The CUDA 12.8 PyTorch build is only used by the LLM extension. On a machine without an NVIDIA
+# GPU, the classical pipeline and ml/scripts/predict.py still work with the final model.
+name: spamsentinel
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.11.0
+      - -r requirements-llm.txt
+variables:
+  PYTHONNOUSERSITE: "1"

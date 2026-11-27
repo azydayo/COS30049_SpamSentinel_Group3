@@ -1,0 +1,57 @@
+/* Queue table: dense, calm. One rule per row, no stripes; the score cell carries the review band track; rows with a
+   decision drop back so the work still to do stands out. */
+.scroll {
+  composes: scroll from '../../styles/shared.module.css';
+}
+.table {
+  composes: table from '../../styles/shared.module.css';
+}
+.table td {
+  height: var(--row-height);
+}
+.table tbody tr:hover > * {
+  background: var(--color-surface-2);
+}
+.num {
+  composes: num from '../../styles/shared.module.css';
+  color: var(--color-text-muted);
+}
+.account {
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+.done .account,
+.done .decision {
+  font-weight: var(--weight-regular);
+}
+.decision {
+  font-weight: var(--weight-medium);
+}
+.table .action {
+  text-align: right;
+}
+.sort {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-size: inherit;
+  font-weight: var(--weight-bold);
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+}
+.sort:hover:not(:disabled) {
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+}
+.muted {
+  color: var(--color-text-muted);
+}
+/* On narrow screens rows keep to one line and the table scrolls in its region, so the queue stays dense. */
+@media (max-width: 48rem) {
+  .table td {
+    white-space: nowrap;
+  }
+}

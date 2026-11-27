@@ -1,0 +1,54 @@
+{
+  "n_accounts": 194,
+  "rewriter": "local",
+  "parse_failures": 7,
+  "prismo_rf_fs4": {
+    "tpr_before": 0.9845360824742269,
+    "tpr_after": 0.9845360824742269,
+    "tpr_drop": 0.0
+  },
+  "text_encoder": {
+    "tpr_before": 0.9742268041237113,
+    "tpr_after": 0.6237113402061856,
+    "mean_score_before": 0.9723592400550842,
+    "mean_score_after": 0.6236042976379395,
+    "tpr_drop": 0.35051546391752575
+  },
+  "rf_fs4_plus_text": {
+    "tpr_before": 0.9845360824742269,
+    "tpr_after": 0.979381443298969,
+    "text_feature_in_model": true,
+    "tpr_drop": 0.005154639175257825
+  },
+  "qlora_llm": {
+    "tpr_before": 0.9845360824742269,
+    "tpr_after": 0.9845360824742269,
+    "tpr_drop": 0.0
+  },
+  "features_changed_by_rewrite": [
+    "hashtags_per_tweet_max",
+    "hashtags_per_tweet_mean",
+    "urls_per_tweet_max",
+    "urls_per_tweet_mean",
+    "mentions_per_tweet_max",
+    "mentions_per_tweet_mean",
+    "mentions_per_tweet_median",
+    "chars_per_tweet_max",
+    "chars_per_tweet_min",
+    "chars_per_tweet_mean",
+    "chars_per_tweet_median",
+    "words_per_tweet_max",
+    "words_per_tweet_min",
+    "words_per_tweet_mean",
+    "words_per_tweet_median",
+    "digits_per_tweet_max",
+    "digits_per_tweet_mean",
+    "digits_per_tweet_median",
+    "frac_tweets_with_url",
+    "frac_tweets_with_hashtag",
+    "frac_tweets_with_mention",
+    "frac_tweets_with_spam_word",
+    "frac_duplicate_tweets",
+    "distinct_mentions_per_tweet"
+  ]
+}

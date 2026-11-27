@@ -1,0 +1,20 @@
+{
+  "cresci_text": {
+    "n_accounts": 194,
+    "tpr_before": 0.9639175257731959,
+    "tpr_after": 0.9123711340206185,
+    "tpr_drop": 0.05154639175257736
+  },
+  "without_fox8": {
+    "n_accounts": 194,
+    "tpr_before": 0.9742268041237113,
+    "tpr_after": 0.9226804123711341,
+    "tpr_drop": 0.05154639175257725
+  },
+  "pooled_text": {
+    "n_accounts": 194,
+    "tpr_before": 0.9690721649484536,
+    "tpr_after": 0.9484536082474226,
+    "tpr_drop": 0.020618556701030966
+  }
+}

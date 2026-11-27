@@ -1,0 +1,67 @@
+{
+  "base": {
+    "roc_auc": 0.43358957620191435,
+    "mean_p_spam": 0.5916624665260315,
+    "mean_p_spam_genuine": 0.7475531697273254,
+    "mean_p_spam_spam": 0.5118063688278198,
+    "auc_by_spam_family": {
+      "social_spambots_3": 0.5090226764611945,
+      "traditional_spambots_1": 0.8966501650165015,
+      "social_spambots_1": 0.8743666033269993,
+      "social_spambots_2": 0.16350106831492398
+    },
+    "ms_per_account": 482.58035326998277
+  },
+  "swapped": {
+    "roc_auc": 0.4207732480771323,
+    "mean_p_spam": 0.341975599527359,
+    "mean_p_spam_genuine": 0.34084352850914,
+    "mean_p_spam_spam": 0.3425554931163788,
+    "auc_by_spam_family": {
+      "social_spambots_3": 0.48331204088150753,
+      "traditional_spambots_1": 0.8896039603960396,
+      "social_spambots_1": 0.8763543020968765,
+      "social_spambots_2": 0.14651414563421658
+    },
+    "ms_per_account": 348.27916064840736
+  },
+  "neutral": {
+    "roc_auc": 0.4892543988126623,
+    "mean_p_spam": 0.3215485215187073,
+    "mean_p_spam_genuine": 0.2921423614025116,
+    "mean_p_spam_spam": 0.3366120159626007,
+    "auc_by_spam_family": {
+      "social_spambots_3": 0.3171954292203414,
+      "traditional_spambots_1": 0.9115965346534656,
+      "social_spambots_1": 0.857969130246358,
+      "social_spambots_2": 0.28481442797458933
+    },
+    "ms_per_account": 632.5593655673558
+  },
+  "text_only": {
+    "roc_auc": 0.4223139135553454,
+    "mean_p_spam": 0.4962281584739685,
+    "mean_p_spam_genuine": 0.6054244041442871,
+    "mean_p_spam_spam": 0.4402916729450226,
+    "auc_by_spam_family": {
+      "social_spambots_3": 0.23548564533872743,
+      "traditional_spambots_1": 0.7859158415841583,
+      "social_spambots_1": 0.7774735806914025,
+      "social_spambots_2": 0.24071424483488812
+    },
+    "ms_per_account": 164.16521224147496
+  },
+  "few_shot": {
+    "roc_auc": 0.5269787333762962,
+    "mean_p_spam": 0.5763211250305176,
+    "mean_p_spam_genuine": 0.5868404507637024,
+    "mean_p_spam_spam": 0.5709323883056641,
+    "auc_by_spam_family": {
+      "social_spambots_3": 0.6951098335640016,
+      "traditional_spambots_1": 0.8585973597359736,
+      "social_spambots_1": 0.8517560089342269,
+      "social_spambots_2": 0.3156119441423911
+    },
+    "ms_per_account": 1192.9054783119063
+  }
+}

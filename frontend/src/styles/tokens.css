@@ -1,0 +1,203 @@
+/* Design tokens: every colour, font, size, spacing step, radius, shadow and chart colour lives here as a custom property,
+   with its dark-mode value. Components and charts use these only. The palette and its contrast checks are in
+   docs/design-system.md: change the two together. */
+:root {
+  color-scheme: light dark;
+
+  /* Paper, sheets and ink */
+  --color-bg: #ecefea; /* ledger paper */
+  --color-surface: #fbfcfa; /* sheet */
+  --color-surface-2: #e1e6df; /* inset: tracks, hover, notes */
+  --color-border: #c9d0c6; /* rules between rows (decoration) */
+  --color-border-strong: #76827a; /* control edges, 3:1 or more */
+  --color-text: #1c2530; /* blue-black ink */
+  --color-text-muted: #4b5862;
+  --color-ink: #1c2530;
+  --color-on-ink: #fbfcfa;
+
+  /* Dim layer behind dialogs and side sheets */
+  --color-overlay: rgb(16 22 28 / 0.5);
+
+  /* Actions and focus: ledger green */
+  --color-accent: #1d5c4d;
+  --color-accent-hover: #164a3e;
+  --color-on-accent: #ffffff;
+  --color-focus: #1d5c4d;
+
+  /* Status (always paired with words, never colour alone) */
+  --color-ok: #1d5c4d;
+  --color-ok-bg: #dceee6;
+  --color-warn: #6e4a00;
+  --color-warn-bg: #fbefc6;
+  --color-danger: #a23a25;
+  --color-danger-bg: #f8e3dd;
+  --color-genuine: #2b5788;
+  --color-genuine-bg: #e0eaf5;
+
+  /* The review band: highlighter fill, diagonal hatching, an edge rule each side */
+  --band-fill: #f8de85;
+  --band-hatch: #d3a321;
+  --band-edge: #8c6200;
+  --band-text: #6e4a00;
+  --band-hatch-line: 1.5px;
+  --band-hatch-gap: 6px;
+  --band-pattern: repeating-linear-gradient(135deg, var(--band-hatch) 0 var(--band-hatch-line), transparent var(--band-hatch-line) var(--band-hatch-gap));
+
+  /* Chart colours */
+  --chart-spam: #c0462c;
+  --chart-review: #8c6200;
+  --chart-genuine: #3a6ea5;
+  --chart-unreviewed: #76827a;
+  --chart-grid: #c9d0c6;
+  --chart-axis: #4b5862;
+
+  /* Type: Bahnschrift (DIN) for headings, figures and controls; the system face for text. No downloaded fonts. */
+  --font-display: Bahnschrift, 'DIN Alternate', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --text-xs: 0.8125rem; /* 13 px */
+  --text-sm: 0.875rem; /* 14 px */
+  --text-md: 1rem; /* 16 px */
+  --text-lg: 1.1875rem; /* 19 px */
+  --text-xl: 1.4375rem; /* 23 px */
+  --text-2xl: 1.75rem; /* 28 px */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 600;
+  --line-height: 1.5;
+  --line-height-tight: 1.2;
+  --line-height-tag: 1.6;
+  --measure: 68ch; /* reading width */
+  --tracking-heading: -0.005em;
+  --tracking-display: -0.01em; /* the brand name */
+  --code-size: 0.9em;
+  --underline-offset: 0.18em;
+  --underline: 1px;
+  --underline-hover: 2px;
+
+  /* Spacing (4 px grid, plus a 2 px half step for hairline gaps) */
+  --space-0: 2px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  /* Radii by hierarchy, and the one shadow (only for things that float over the page) */
+  --radius-xs: 2px; /* band track, tags */
+  --radius-sm: 4px; /* controls */
+  --radius-md: 6px; /* sheets */
+  --radius-hair: 1px; /* the score needle */
+  --shadow-overlay: 0 1px 0 rgb(16 22 28 / 0.25), 0 16px 40px -16px rgb(16 22 28 / 0.45);
+
+  /* Rules (line weights) */
+  --rule: 1px; /* hairlines: row rules, control and sheet edges */
+  --rule-strong: 2px; /* the sidebar and section rules, band edges */
+  --rule-status: 4px; /* the status or selection rule on the left of alerts, notes, toasts and chosen items */
+  --focus-ring: 3px;
+  --focus-offset: 2px;
+  --opacity-disabled: 0.55;
+
+  /* Sizes */
+  --control-min: 2.5rem; /* 40 px: buttons and inputs */
+  --control-min-sm: 2rem; /* 32 px: buttons inside tables, chips and toasts */
+  --checkbox: 1.125rem;
+  --row-height: 2.75rem; /* queue rows */
+  --progress-height: 0.75rem;
+  --band-track-height: 0.875rem;
+  --band-track-mini: 0.5rem;
+  --band-key-width: 1.5rem; /* the band sample beside its caption */
+  --score-cell-track: 4.5rem;
+  --score-figure-min: 2.25em;
+  --needle-width: 3px;
+  --needle-overhang: 5px; /* how far the needle stands above and below the track */
+  --needle-overhang-mini: 3px;
+  --swatch: 0.625rem; /* the colour square in a label tag */
+  --brand-mark: 1.75rem;
+  --scroll-list-max: 10rem; /* row-problem lists */
+  --scroll-list-max-lg: 16rem; /* the pasted-tweets list */
+
+  /* Widths */
+  --measure-narrow: 26rem; /* the sign-in form */
+  --dialog-width: 28rem;
+  --toast-width: 28rem;
+  --sheet-width: 30rem; /* the review side sheet */
+  --col-min-filter: 13rem; /* queue filter fields */
+  --col-min-select: 18rem; /* the batch picker */
+  --col-min-side: 16rem; /* the review progress column */
+  --col-min-chart: 22rem; /* Dashboard charts */
+
+  /* Charts (unitless numbers, read by useChartTheme: font sizes in px, line widths in px, hatch step in score units) */
+  --chart-font-size: 12;
+  --chart-font-size-sm: 11;
+  --chart-title-size: 16;
+  --chart-line-thin: 1; /* the 10% target line */
+  --chart-line: 1.5; /* hatch lines, marker outlines */
+  --chart-line-strong: 2; /* band edges, the suggested cutoff, slice gaps */
+  --chart-line-heavy: 3; /* the needle and the calibration curves */
+  --chart-marker: 13;
+  --chart-marker-sm: 12;
+  --chart-margin: 16;
+  --chart-margin-top: 44; /* room for a title */
+  --chart-margin-top-bare: 24; /* room for the band label only */
+  --chart-hatch-step: 0.016;
+
+  /* Motion: only in answer to an action, and off under prefers-reduced-motion */
+  --motion-fast: 120ms;
+  --motion-sheet: 180ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --motion-sheet-distance: 2rem;
+  --motion-toast-distance: 0.5rem;
+
+  /* Layout */
+  --sidebar-width: 14rem;
+  --content-max: 72rem;
+  --z-overlay: 50;
+  --z-toast: 100;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #161d21;
+    --color-surface: #1d262b;
+    --color-surface-2: #263137;
+    --color-border: #34424a;
+    --color-border-strong: #74858c;
+    --color-text: #e3e9e5;
+    --color-text-muted: #a4b1ae;
+    --color-ink: #e3e9e5;
+    --color-on-ink: #1d262b;
+
+    --color-overlay: rgb(5 9 11 / 0.7);
+
+    --color-accent: #72c4aa;
+    --color-accent-hover: #93d6c0;
+    --color-on-accent: #0e1a16;
+    --color-focus: #93d6c0;
+
+    --color-ok: #72c4aa;
+    --color-ok-bg: #16302a;
+    --color-warn: #f0c75e;
+    --color-warn-bg: #382e12;
+    --color-danger: #ff9c86;
+    --color-danger-bg: #3d211b;
+    --color-genuine: #9dc4f0;
+    --color-genuine-bg: #1b2a3b;
+
+    --band-fill: #4f4214;
+    --band-hatch: #9a7c26;
+    --band-edge: #e2b33f;
+    --band-text: #f0c75e;
+
+    --chart-spam: #e8765c;
+    --chart-review: #e2b33f;
+    --chart-genuine: #6ea2dc;
+    --chart-unreviewed: #74858c;
+    --chart-grid: #34424a;
+    --chart-axis: #a4b1ae;
+
+    --shadow-overlay: 0 1px 0 rgb(0 0 0 / 0.5), 0 16px 40px -12px rgb(0 0 0 / 0.7);
+  }
+}

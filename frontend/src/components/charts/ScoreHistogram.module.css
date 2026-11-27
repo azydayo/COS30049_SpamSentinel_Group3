@@ -1,0 +1,13 @@
+/* Text equivalent of the histogram: a collapsible table of counts per bar, scrolling inside its own region on phones. */
+.details {
+  margin-top: var(--space-2);
+  font-size: var(--text-sm);
+}
+.scroll {
+  composes: scroll from '../../styles/shared.module.css';
+  margin-top: var(--space-2);
+}
+.table {
+  composes: table from '../../styles/shared.module.css';
+  white-space: nowrap;
+}

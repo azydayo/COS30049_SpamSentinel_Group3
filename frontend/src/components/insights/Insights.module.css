@@ -1,0 +1,142 @@
+/* Insights and Help: sheets for the Insights tools (active model, versions, calibration), plain reading sections for Help,
+   and the switch dialog. Shared pieces come from styles/shared.module.css. */
+.lead {
+  composes: lead from '../../styles/shared.module.css';
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.card {
+  composes: sheet from '../../styles/shared.module.css';
+}
+.card > h2 {
+  font-size: var(--text-xl);
+}
+/* A part inside a sheet: separated by a rule, not another box. */
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding-top: var(--space-4);
+  border-top: var(--rule) solid var(--color-border);
+}
+.inner > h3,
+.inner > p {
+  margin: 0;
+}
+.muted {
+  composes: muted from '../../styles/shared.module.css';
+  max-width: var(--measure);
+}
+.note {
+  composes: note from '../../styles/shared.module.css';
+}
+.alert {
+  composes: alert from '../../styles/shared.module.css';
+}
+.warn {
+  composes: warn from '../../styles/shared.module.css';
+}
+.ok {
+  composes: ok from '../../styles/shared.module.css';
+}
+.empty {
+  composes: empty from '../../styles/shared.module.css';
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+.facts strong {
+  font-family: var(--font-display);
+}
+.scroll {
+  composes: scroll from '../../styles/shared.module.css';
+}
+.table {
+  composes: table from '../../styles/shared.module.css';
+}
+.table th,
+.table td {
+  vertical-align: top;
+}
+.badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border: var(--rule) solid currentColor;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+.passed {
+  background: var(--color-ok-bg);
+  color: var(--color-ok);
+}
+.rejected {
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+}
+.active {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-on-ink);
+}
+.reasons {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-4);
+  font-size: var(--text-sm);
+}
+.row {
+  composes: row from '../../styles/shared.module.css';
+}
+.dialog {
+  composes: dialog from '../../styles/shared.module.css';
+}
+
+/* Help: reading sections on the paper, a rule between them, a comfortable measure. */
+.doc {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--measure);
+}
+.section {
+  padding: var(--space-5) 0;
+  border-top: var(--rule) solid var(--color-border-strong);
+}
+.section:first-child {
+  border-top: var(--rule-strong) solid var(--color-ink);
+}
+.section > :last-child {
+  margin-bottom: 0;
+}
+.section ul {
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-5);
+}
+.section li {
+  margin-bottom: var(--space-2);
+}
+.figure {
+  margin-bottom: var(--space-4);
+}
+.section .alert {
+  margin-bottom: var(--space-3);
+}
+/* Calibration: the rates for the two labels a saved cutoff gives. */
+.rates {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  max-width: var(--measure);
+}
+.rates dt {
+  font-weight: var(--weight-bold);
+}
+.rates dd {
+  margin: 0;
+}
