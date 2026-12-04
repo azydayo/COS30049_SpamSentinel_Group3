@@ -1,4 +1,4 @@
-// Regression tests for the calibration card (R17): the file input is emptied after the browser check so the same file
+// Regression tests for the calibration card: the file input is emptied after the browser check so the same file
 // can be chosen again, and a suggestion is dropped when another model version becomes active. Data hooks and the CSV
 // check are replaced by stand-ins.
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'

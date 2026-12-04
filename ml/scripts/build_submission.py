@@ -16,7 +16,7 @@ reports and LLM training records. Left out on purpose:
   model weights over 50 MB       GitHub refuses files over 100 MB and warns above 50 MB
   contribution form, meeting minutes, assignment brief   team admin and unit material, not project work
 
-Usage:  python ml/scripts/build_submission.py [--github]
+Usage:  python ml/scripts/build_submission.py [--github] [--out PATH]
 Output: submission/COS30049_Group03_SpamSentinel_A2.zip, or submission/SpamSentinel_github.zip
 """
 
@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import subprocess
 import zipfile
+from pathlib import Path
 
 import _common  # noqa: F401
 
@@ -99,9 +100,10 @@ def keep(name: str, rules: dict) -> bool:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--github", action="store_true", help="the fuller copy for a GitHub repository")
+    ap.add_argument("--out", type=Path, help="where to write the ZIP (default: submission/, named by variant)")
     args = ap.parse_args()
     rules = GITHUB if args.github else CANVAS
-    out = ROOT / "submission" / rules["out"]
+    out = args.out or ROOT / "submission" / rules["out"]
 
     names, too_big = [], []
     for name in sorted(tracked_files() | model_files()):

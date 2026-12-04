@@ -65,3 +65,11 @@ frontend/dist/
 CLAUDE.md
 skills-lock.json
 .superpowers/
+
+# Test output
+frontend/test-results/
+frontend/playwright-report/
+frontend/coverage/
+htmlcov/
+.coverage
+coverage.xml

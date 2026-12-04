@@ -1,7 +1,7 @@
 """Promotion check: may a new model version go live?
 
 Runs the same procedure on the candidate and on the active model, so the comparison is like for
-like (spec 5.4):
+like:
   1. Contract: the bundle carries every key the web app needs.
   2. Held-out: a clone of the bundle's pipeline is fitted on the capped training split of all three
      sources and scored on each source's test split. Needs macro-F1 >= 0.85 on every source.

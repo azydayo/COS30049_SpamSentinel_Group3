@@ -1,15 +1,22 @@
+import importlib.util
 import math
 
 import pandas as pd
 import pytest
 
 from spamsentinel_ml.config import PROCESSED_DIR
-from spamsentinel_ml.text.encoder import oof_plan
-from spamsentinel_ml.text.llm_classifier import LLMConfig, account_prompt
 from spamsentinel_ml.text.prepare import NO_TEXT, format_account, normalise
 
+# The encoder and LLM modules import torch, which only the optional LLM extension installs
+# (requirements-llm.txt). Their tests skip without it, so the app's environment can still run this file.
+needs_torch = pytest.mark.skipif(importlib.util.find_spec("torch") is None,
+                                 reason="torch not installed (optional LLM extension)")
 
+
+@needs_torch
 def test_oof_plan_never_scores_training_accounts():
+    from spamsentinel_ml.text.encoder import oof_plan
+
     folds = {f"u{i}": i % 5 for i in range(50)}
     plan = oof_plan(folds)
     assert sorted(plan) == [0, 1, 2, 3, 4]
@@ -38,7 +45,10 @@ def test_normalise_and_format():
     assert format_account("I love tea", ["one", "two"]) == "Bio: I love tea </s> one </s> two"
 
 
+@needs_torch
 def test_account_prompt_handles_missing_values():
+    from spamsentinel_ml.text.llm_classifier import LLMConfig, account_prompt
+
     cfg = LLMConfig()
     feats = {"followers_count": 1234.0, "frac_tweets_with_url": 0.5, "account_age_days": math.nan,
              "default_profile_image": 1.0}

@@ -20,7 +20,7 @@ MIN_RELIABLE_TWEETS = 10
 _BARE_LINK = re.compile(r"(?<![@/#.\-\w])((?:[A-Za-z0-9-]+\.)+[A-Za-z]{2,6})(?![\w@-])(/\S*)?")
 
 
-# TLDs trusted to mean a link when no path follows (R8); stops "file.txt" or "Dr.Smith".
+# TLDs trusted to mean a link when no path follows; stops "file.txt" or "Dr.Smith".
 _LINK_TLDS = {"com", "org", "net", "edu", "gov", "io", "co", "ly", "me", "gl", "to", "tv", "info",
               "biz", "app", "dev", "news", "uk", "au", "us", "ca", "de", "fr", "jp", "vn"}
 

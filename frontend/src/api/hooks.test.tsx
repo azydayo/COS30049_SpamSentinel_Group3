@@ -1,4 +1,4 @@
-// Regression test for the model switch (R17): after a failed switch the versions list is fetched again, since the
+// Regression test for the model switch: after a failed switch the versions list is fetched again, since the
 // failure may mean the list is out of date. The HTTP client is a stand-in.
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { act, renderHook, waitFor } from '@testing-library/react'

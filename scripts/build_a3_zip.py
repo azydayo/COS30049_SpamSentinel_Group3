@@ -6,11 +6,13 @@ already tracked: such a file is listed, and its current working-tree contents sh
 edits included). An allow-list of top-level folders and a deny-list of patterns therefore also keep the
 A2 report, the admin documents, databases, logs and screenshots over the size limit out.
 
-Usage (from anywhere):  python scripts/build_a3_zip.py
+Usage (from anywhere):  python scripts/build_a3_zip.py [--out PATH]
+`--out` writes the ZIP somewhere else (the packaging tests use a temporary folder).
 """
 
 from __future__ import annotations
 
+import argparse
 import subprocess
 import sys
 import zipfile
@@ -54,7 +56,11 @@ def wanted(path: str) -> bool:
     return True
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Build the A3 Canvas ZIP.")
+    ap.add_argument("--out", type=Path, default=OUT, help=f"where to write the ZIP (default {OUT.relative_to(ROOT)})")
+    out = ap.parse_args(argv).out.resolve()
+
     files = [p for p in candidate_files() if wanted(p)]
     shots = [p for p in files if p.startswith(SCREENSHOT_DIR)]
     shot_bytes = sum((ROOT / p).stat().st_size for p in shots)
@@ -64,14 +70,14 @@ def main() -> int:
     else:
         print(f"Screenshots total {shot_bytes / 1e6:.1f} MB: kept.")
 
-    OUT.parent.mkdir(exist_ok=True)
-    OUT.unlink(missing_ok=True)
-    with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.unlink(missing_ok=True)
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for p in files:
             z.write(ROOT / p, p)
 
     # Self-check: nothing forbidden got in.
-    with zipfile.ZipFile(OUT) as z:
+    with zipfile.ZipFile(out) as z:
         names = z.namelist()
     bad = [n for n in names if not wanted(n)]
     if bad:
@@ -81,7 +87,8 @@ def main() -> int:
     for n in names:
         key = n.split("/")[0] + ("/" if "/" in n else "")
         top[key] = top.get(key, 0) + 1
-    print(f"Wrote {OUT.relative_to(ROOT)}: {len(names)} files, {OUT.stat().st_size / 1e6:.1f} MB")
+    shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
+    print(f"Wrote {shown}: {len(names)} files, {out.stat().st_size / 1e6:.1f} MB")
     for k, v in sorted(top.items()):
         print(f"  {k:<16}{v:>5} files")
     return 0

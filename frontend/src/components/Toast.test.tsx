@@ -1,4 +1,4 @@
-// Regression tests for toasts (R17): the live regions exist before any message (so the first one is announced), each
+// Regression tests for toasts: the live regions exist before any message (so the first one is announced), each
 // toast has a Dismiss button, saves go after 5 seconds and errors stay until dismissed.
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'

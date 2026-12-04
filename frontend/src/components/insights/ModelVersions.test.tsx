@@ -1,4 +1,4 @@
-// Regression tests for the model switch dialog (R17 and review): its title never loses the version while it closes,
+// Regression tests for the model switch dialog: its title never loses the version while it closes,
 // and it opens with focus on the safe choice. The switch hook and toasts are stand-ins.
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'

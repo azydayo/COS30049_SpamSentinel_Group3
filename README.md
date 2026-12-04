@@ -26,11 +26,12 @@ needed to run the app after the packages are installed.
 
 ```
 backend/    FastAPI app (app/), tests (tests/), requirements.txt
-frontend/   React app (src/), package.json
-ml/         A2 pipeline; ml/spamsentinel_ml is the feature code the back end imports
+frontend/   React app (src/), browser tests (e2e/), package.json
+ml/         A2 pipeline; ml/spamsentinel_ml is the feature code the back end imports; tests in ml/tests
 models/     model files and registry.json (the list of model versions)
 dataset/    the A2 data package behind the final model (no tweets, names or real account IDs)
-docs/       api.md, MODEL.md, design-system.md, A2-pipeline.md, screenshots
+scripts/    run_tests.py (every test area), build_a3_zip.py (the Canvas ZIP), their tests
+docs/       api.md, MODEL.md, testing.md, design-system.md, A2-pipeline.md, screenshots
 .env.example   the settings the back end reads
 ```
 
@@ -143,28 +144,93 @@ old, and at server start.
 - **The back end stops at start with "backend/app.db was created by an older version; delete it and restart":**
   the database has no migrations, so delete `backend/app.db` (it only holds local test data) and start again.
 
-## Tests
+## Testing
 
-Back end (from `backend/`, with the virtual environment's Python):
+Every part of the project has its own tests, and one command runs them all. [docs/testing.md](docs/testing.md)
+lists what each test file covers.
+
+| Area | Where | Tool | What it covers |
+| --- | --- | --- | --- |
+| Back end | `backend/tests/` | pytest | Every API endpoint, input validation and error replies, sign-in, batches and their progress stream, calibration, model switching |
+| ML | `ml/tests/` | pytest | Features, cleaning, metrics, the model bundle, the registry and promotion check, and the pipeline scripts run end to end on a slice of `dataset/` |
+| Packaging | `scripts/tests/` | pytest | The submission ZIPs hold what they must and never `.env`, databases or raw data; the test runner itself |
+| Front end | `frontend/src/**/*.test.ts(x)` | Vitest | Pages, components, charts, form validation and the API client, in a simulated browser |
+| Browser | `frontend/e2e/` | Playwright | The real front end and back end together in Chromium: sign-in, checking an account, batch upload, scoring, review and export, model switching |
+
+### Set up once
+
+After the install steps above, add the ML pipeline's packages (scikit-learn extras, SHAP, plotting), the coverage
+tool and the Chromium browser the end-to-end tests use. Allow several hundred MB in all:
 
 ```powershell
-cd backend
-..\.venv\Scripts\python.exe -m pytest
+$env:PYTHONNOUSERSITE = "1"
+.venv\Scripts\python.exe -m pip install -r requirements.txt -r requirements-dev.txt
+cd frontend; npx playwright install chromium; cd ..
 ```
 
 ```bash
-cd backend && ../.venv/bin/python -m pytest
+PYTHONNOUSERSITE=1 .venv/bin/python -m pip install -r requirements.txt -r requirements-dev.txt
+(cd frontend && npx playwright install chromium)
 ```
 
-Front end (from `frontend/`; `vitest run` runs once instead of watching):
+### Run everything
+
+From the repo root:
+
+```powershell
+$env:PYTHONNOUSERSITE = "1"
+.venv\Scripts\python.exe scripts\run_tests.py
+```
 
 ```bash
-cd frontend
-npx vitest run
+PYTHONNOUSERSITE=1 .venv/bin/python scripts/run_tests.py
 ```
 
-`npm run build` type-checks and builds the production bundle into `frontend/dist`, and `npm run lint`
-runs the linter. The A2 pipeline has its own tests in `ml/tests` (see below).
+It runs the five areas in turn (about 10 minutes, most of it the ML pipeline tests), keeps going if one fails,
+prints one table and exits with 1 if anything failed. Options: `--coverage` also measures how much of the code the
+tests run (HTML reports in `htmlcov/` and `frontend/coverage/`), `--skip-e2e` leaves out the browser tests, and
+`--summary FILE` writes the table as Markdown.
+
+Tests marked *skipped* need things this repo does not ship: the licensed raw data (`data/processed/`) or the
+optional LLM extension (`torch`). They run on the machine that has them.
+
+### Run one area
+
+Set `PYTHONNOUSERSITE=1` first, as above, so Python ignores packages installed outside `.venv`. Commands are from
+the repo root unless noted; in bash, use `.venv/bin/python` (or `../.venv/bin/python` from `backend/`).
+
+| Area | Command (PowerShell) |
+| --- | --- |
+| Back end | `cd backend`, then `..\.venv\Scripts\python.exe -m pytest` |
+| ML | `.venv\Scripts\python.exe -m pytest ml/tests` |
+| Packaging | `.venv\Scripts\python.exe -m pytest scripts/tests` |
+| Front end | `cd frontend`, then `npx vitest run` (or `npm run coverage`) |
+| Browser | `cd frontend`, then `npm run e2e` |
+
+The browser tests start their own back end on port 8010 and front end on port 5180, with a new temporary
+database, so a copy of the app already running on 8000 and 5173 is left alone. They use the Python in `.venv`;
+set `E2E_PYTHON` to use another. When a browser test fails, `npx playwright show-report` opens a step-by-step
+trace of it.
+
+### Check the deployed site
+
+The tests tagged `@smoke` (health, sign-in, Insights, checking one account) can run against the live site. They
+sign in as the demo account and delete the one check they create.
+
+```powershell
+cd frontend; $env:BASE_URL = "https://your-site.vercel.app"; npm run e2e:smoke; Remove-Item Env:BASE_URL
+```
+
+```bash
+cd frontend && BASE_URL=https://your-site.vercel.app npm run e2e:smoke
+```
+
+If the site's demo password is not the default, set `E2E_DEMO_PASSWORD` too. With `BASE_URL` set, Playwright
+runs only the `@smoke` tests whatever command starts it, and `scripts/run_tests.py` ignores `BASE_URL`, so the
+full suite never runs against the live site.
+
+`npm run build` type-checks and builds the production bundle into `frontend/dist`, and `npm run lint` runs the
+linter.
 
 ## Models: retrain and switch
 
@@ -224,3 +290,5 @@ Not done yet; what to know when it is:
   ([loronerol/cos30049_assignment3](https://github.com/loronerol/cos30049_assignment3)).
 - The model is from A2 and follows the PRISMO method (Agrawal et al. 2018). Datasets: Cresci-2017, Social
   Honeypot (Lee et al. 2011) and fox8-23 (Yang and Menczer 2023); see `dataset/README.md`.
+- Tests: the front-end component tests for sign-in, Check account, the batch upload, queue and review panel,
+  the Dashboard, Insights and Help are by Nguyen Minh Vo; the back-end end-to-end flow test is by Hai Dang Nguyen.

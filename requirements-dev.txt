@@ -1,0 +1,2 @@
+# Test-only tools (coverage reports). Install after the main requirements: pip install -r requirements-dev.txt
+pytest-cov==7.1.0

@@ -4,7 +4,7 @@ import pytest
 from sklearn.datasets import make_classification
 
 from spamsentinel_ml.evaluate import METRICS, classification_metrics, cross_validate, review_band_stats, summarise_cv
-from spamsentinel_ml.models import MODEL_FACTORIES, make_model
+from spamsentinel_ml.models import MODEL_FACTORIES, OPTIONAL_FACTORIES, make_model, model_params
 
 
 @pytest.fixture(scope="module")
@@ -50,3 +50,30 @@ def test_review_band_stats():
     assert stats["n_in_band"] == 2
     assert stats["accuracy_outside_band"] == 1.0
     assert stats["errors_caught_by_band"] == stats["errors_total"] == 2
+
+
+@pytest.mark.parametrize("name", list(OPTIONAL_FACTORIES))
+def test_optional_models_fit_and_predict_proba(data, name):
+    X, y = data
+    prob = make_model(name).fit(X, y).predict_proba(X)
+    assert prob.shape == (len(X), 2)
+
+
+def test_unknown_model_name_lists_the_choices():
+    with pytest.raises(KeyError, match="choose from"):
+        make_model("NoSuchModel")
+
+
+def test_make_model_returns_a_fresh_unfitted_pipeline():
+    a, b = make_model("DecisionTree"), make_model("DecisionTree")
+    assert a is not b
+    assert not hasattr(a.named_steps["model"], "tree_")  # unfitted
+
+
+@pytest.mark.parametrize("name", list(MODEL_FACTORIES) + list(OPTIONAL_FACTORIES))
+def test_model_params_are_plain_values_of_the_built_model(name):
+    params = model_params(name)
+    assert params and not any(callable(v) for v in params.values())
+    built = make_model(name).named_steps["model"].get_params()
+    for key, value in params.items():
+        assert built[key] == value

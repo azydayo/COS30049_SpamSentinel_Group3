@@ -1,4 +1,4 @@
-// Smoke tests (spec 5.9): the Check, Insights, Help and Sign-in pages each render their heading with the data hooks
+// Smoke tests: the Check, Insights, Help and Sign-in pages each render their heading with the data hooks
 // replaced by stand-ins (as in Dashboard.test.tsx) and the chart library stubbed out.
 import { cleanup, render, screen } from '@testing-library/react'
 import type { ReactNode } from 'react'

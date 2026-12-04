@@ -33,7 +33,15 @@ def read_accounts(args: argparse.Namespace) -> pd.DataFrame:
     if args.input:
         return pd.read_csv(args.input)
     if args.account:
-        return pd.DataFrame([json.loads(args.account)])
+        # A typing slip in the shell should get a one-line explanation, not a Python traceback.
+        try:
+            account = json.loads(args.account)
+        except json.JSONDecodeError as err:
+            raise ValueError(f"--account is not valid JSON ({err.msg}); "
+                             'give one object, such as \'{"followers_count": 120}\'') from None
+        if not isinstance(account, dict):
+            raise ValueError("--account must be one JSON object of feature names and values")
+        return pd.DataFrame([account])
     samples = json.loads((MODELS_DIR / "sample_accounts.json").read_text(encoding="utf-8"))
     # Each sample holds its features in a nested dict, next to its true label and kind.
     return pd.DataFrame([{"kind": s["kind"], "true_label": s["true_label"], **s["features"]} for s in samples])
@@ -66,7 +74,10 @@ def main() -> None:
     if not (args.input or args.account or args.samples):
         ap.error("supply --input, --account or --samples")
 
-    accounts = read_accounts(args)
+    try:
+        accounts = read_accounts(args)
+    except ValueError as err:
+        ap.error(str(err))
     result = predict(bundle, align(accounts, bundle["features"]))
     # Keep any identifier the caller supplied, so results can be joined back to their accounts.
     for col in ("true_label", "kind", "id", "user_id"):
