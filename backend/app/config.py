@@ -15,6 +15,9 @@ DEFAULT_DATABASE_URL = "sqlite:///" + (Path(__file__).resolve().parents[1] / "ap
 # Registry of model versions, next to the model files.
 DEFAULT_REGISTRY_PATH = Path(__file__).resolve().parents[2] / "models" / "registry.json"
 
+# The fine-tuned LLM adapter (text only, trained on all three datasets). Its weights are not in git.
+DEFAULT_LLM_ADAPTER = Path(__file__).resolve().parents[2] / "models" / "llm_lora_pooled_text"
+
 DEV_SECRET = "dev-secret-change-me-not-for-deployment"  # only for local development; never for a deployment
 
 
@@ -30,6 +33,11 @@ class Settings:
     registry_path: Path = DEFAULT_REGISTRY_PATH
     demo_password: str = "spamsentinel-demo"
     dev_secret: bool = True
+    # The optional LLM second opinion. Off unless switched on (get_settings switches it on by default),
+    # so tests and scripts that build Settings themselves never load a 3-billion-parameter model.
+    llm_enabled: bool = False
+    llm_adapter_dir: Path = DEFAULT_LLM_ADAPTER
+    llm_preload: bool = True  # start loading in the background at start-up, so the first request is quick
 
 
 def get_settings() -> Settings:
@@ -46,4 +54,12 @@ def get_settings() -> Settings:
         registry_path=Path(os.environ.get("REGISTRY_PATH") or DEFAULT_REGISTRY_PATH),
         demo_password=os.environ.get("DEMO_PASSWORD", "spamsentinel-demo"),
         dev_secret=not secret,
+        llm_enabled=_on(os.environ.get("LLM", "on")),
+        llm_adapter_dir=Path(os.environ.get("LLM_ADAPTER") or DEFAULT_LLM_ADAPTER),
+        llm_preload=_on(os.environ.get("LLM_PRELOAD", "on")),
     )
+
+
+def _on(value: str) -> bool:
+    """A switch read from the environment: anything but off, 0, false or no means on."""
+    return value.strip().lower() not in ("off", "0", "false", "no")

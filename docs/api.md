@@ -15,6 +15,7 @@ shortened where a list or the 38-feature object would fill the page; `...` marks
 - [Single checks](#single-checks): `POST /predictions`, `GET /predictions`, `DELETE /predictions/{id}`
 - [Batches](#batches): upload, list, scoring events, read, histogram, review, export, delete
 - [Calibration and settings](#calibration-and-settings): `POST /calibration`, `PUT /settings`
+- [LLM second opinion](#llm-second-opinion): `GET /llm`, `POST /llm/score`
 - [Error codes](#error-codes)
 
 ## Conventions
@@ -534,6 +535,59 @@ Errors: 401; 422 outside the range (`{"detail": "Input should be less than or eq
 
 ---
 
+## LLM second opinion
+
+Optional. A fine-tuned large language model (Qwen2.5-3B-Instruct with A2's QLoRA adapter, text only) reads the
+bio and tweets of one account and gives its own score. It needs a CUDA GPU, the LLM packages and the adapter
+weights (README, "Optional: the LLM second opinion"); without them both routes still answer, saying why.
+
+### GET /llm
+
+Auth: any user. Whether the LLM can run on this server.
+
+```json
+{"state": "ready", "available": true, "reason": null,
+ "model": "Qwen2.5-3B-Instruct, fine-tuned with QLoRA on all three datasets"}
+```
+
+`state` is one of `disabled` (switched off with `LLM=off`), `unavailable` (packages or adapter missing),
+`not_loaded`, `loading` (about 30 seconds after start-up), `ready` or `failed` (for example no CUDA GPU).
+`available` is true for `not_loaded`, `loading` and `ready`; otherwise `reason` says what is missing:
+
+```json
+{"state": "unavailable", "available": false,
+ "reason": "The fine-tuned adapter is missing: llm_lora_pooled_text/adapter_model.safetensors. See the README, Optional: the LLM second opinion.",
+ "model": "Qwen2.5-3B-Instruct, fine-tuned with QLoRA on all three datasets"}
+```
+
+### POST /llm/score
+
+Auth: any user. The same body as a profile-mode `POST /predictions`; nothing is stored. The first request
+after start-up waits while the model finishes loading.
+
+```json
+{"mode": "profile",
+ "profile": {"screen_name": "cityrunner_amy", "followers": 412, "following": 380, "posts": 2150,
+             "bio": "Runner, tea drinker, part-time baker."},
+ "tweets": [{"text": "Long run done before breakfast.", "repost": false}, "..."]}
+```
+
+Response 200:
+
+```json
+{"spam_score": 0.033, "label": "likely_genuine", "review_band": {"low": 0.35, "high": 0.65},
+ "tweets_read": 10, "ms": 381, "model": "Qwen2.5-3B-Instruct, fine-tuned with QLoRA on all three datasets"}
+```
+
+`spam_score` is the LLM's probability of `spam` over `genuine`. `label` uses the same band as a check by the
+same user, so it can be compared with the main model's label directly. The LLM reads the bio and the first
+10 tweets (up to 200 characters each), as in training; `tweets_read` says how many it read.
+
+Errors: 401; 422 with `field` = `mode` for features mode (the LLM needs text), `profile` or `tweets` for the
+same input problems as `POST /predictions`; 503 with the reason when the LLM is unavailable or failed to load.
+
+---
+
 ## Error codes
 
 Bad input of any kind (body, query, file contents) answers 422, never 400.
@@ -546,4 +600,4 @@ Bad input of any kind (body, query, file contents) answers 422, never 400.
 | 409 | Conflict | username taken; switching to a version that did not pass its checks |
 | 413 | Upload over 4 MB | `The file is larger than 4 MB.` |
 | 422 | Validation: `field` names the input, `rows` lists per-row CSV problems | bad body, query value, missing CSV column, no valid rows, too few calibration rows |
-| 503 | The model or its files are unavailable | registry unreadable, model fails the contract, sample file missing |
+| 503 | The model or its files are unavailable | registry unreadable, model fails the contract, sample file missing, the LLM cannot run |

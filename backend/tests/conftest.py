@@ -1,11 +1,17 @@
 """Shared pytest fixtures: an app wired to a throwaway in-memory database."""
 
-import pytest
-from fastapi.testclient import TestClient
-from sqlalchemy.pool import StaticPool
+import os
 
-from app.config import Settings
-from app.main import create_app
+# Before app.main is imported: its module-level app reads the environment, and the tests must never start
+# loading the real LLM in the background (test_llm.py builds its own LLM services with a fake model).
+os.environ["LLM"] = "off"
+
+import pytest  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+from sqlalchemy.pool import StaticPool  # noqa: E402
+
+from app.config import Settings  # noqa: E402
+from app.main import create_app  # noqa: E402
 
 
 @pytest.fixture

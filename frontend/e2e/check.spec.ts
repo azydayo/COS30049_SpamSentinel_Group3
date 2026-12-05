@@ -61,6 +61,17 @@ test('@smoke check one account', async ({ page }) => {
   expect(created).toHaveLength(1)
 })
 
+test('the LLM second-opinion card explains when the LLM cannot run', async ({ page }) => {
+  test.skip(!!process.env.BASE_URL, 'a deployed site may have the LLM switched on')
+  await page.getByRole('tab', { name: 'Profile and tweets' }).click()
+  await page.getByRole('button', { name: 'Fill with an example' }).click()
+  await page.getByRole('button', { name: 'Score this account' }).click()
+  const card = result(page).getByRole('region', { name: 'LLM second opinion' })
+  await expect(card.getByText(/Not available on this server\. The LLM second opinion is switched off/)).toBeVisible()
+  await expect(card.getByRole('button', { name: 'Ask the LLM' })).toHaveCount(0)
+  expect(created).toHaveLength(1)
+})
+
 test('a sample account gives a result and shows its known label', async ({ page }) => {
   const select = page.getByRole('combobox', { name: 'Sample account' })
   await select.selectOption({ index: 1 })

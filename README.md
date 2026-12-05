@@ -83,6 +83,9 @@ in this folder and edit it. The back end does not read `.env` by itself; start i
 | `REGISTRY_PATH` | `models/registry.json` | The registry file listing model versions; model files are read from the same folder. Change it only to use another registry, as the promotion check (`ml/scripts/check_model.py`) does when testing a candidate |
 | `CORS_ORIGINS` | `http://localhost:5173` | Comma-separated browser origins allowed to call the API |
 | `DEMO_PASSWORD` | `spamsentinel-demo` | Password of the demo account |
+| `LLM` | `on` | The optional LLM second opinion; `off` switches it off. With it on but no GPU, packages or adapter, the app runs as usual and says why the LLM is unavailable |
+| `LLM_ADAPTER` | `models/llm_lora_pooled_text` | Folder of the fine-tuned LLM adapter (see [Optional: the LLM second opinion](#optional-the-llm-second-opinion)) |
+| `LLM_PRELOAD` | `on` | Load the LLM in the background at start-up (about 30 seconds); `off` loads it on the first request instead |
 
 ## Run
 
@@ -124,7 +127,9 @@ made-up accounts on the Dashboard. You can also create your own account on the s
 ### Try it
 
 1. **Check one account:** on *Check*, load a sample account (or type a profile and paste tweets) and press
-   Check. The score, label and the features that pushed it are shown.
+   Check. The score, label and the features that pushed it are shown. For a check made from a profile and
+   tweets, *Ask the LLM* gives a second opinion from the fine-tuned LLM, when this machine can run it
+   (see [Optional: the LLM second opinion](#optional-the-llm-second-opinion)).
 2. **Check a batch:** on *Batch*, upload a CSV with one column per model feature (the Help page and
    `GET /api/model` list them; `account_ref` is an optional label). To make a test file from the data
    package, run this from the top folder (use `.venv/bin/python` on macOS or Linux):
@@ -212,22 +217,23 @@ database, so a copy of the app already running on 8000 and 5173 is left alone. T
 set `E2E_PYTHON` to use another. When a browser test fails, `npx playwright show-report` opens a step-by-step
 trace of it.
 
-### Check the deployed site
+### Check another running copy
 
-The tests tagged `@smoke` (health, sign-in, Insights, checking one account) can run against the live site. They
-sign in as the demo account and delete the one check they create.
+The tests tagged `@smoke` (health, sign-in, Insights, checking one account) can run against a copy of the app
+that is already running, such as a teammate's machine. They sign in as the demo account and delete the one check
+they create.
 
 ```powershell
-cd frontend; $env:BASE_URL = "https://your-site.vercel.app"; npm run e2e:smoke; Remove-Item Env:BASE_URL
+cd frontend; $env:BASE_URL = "http://localhost:5173"; npm run e2e:smoke; Remove-Item Env:BASE_URL
 ```
 
 ```bash
-cd frontend && BASE_URL=https://your-site.vercel.app npm run e2e:smoke
+cd frontend && BASE_URL=http://localhost:5173 npm run e2e:smoke
 ```
 
-If the site's demo password is not the default, set `E2E_DEMO_PASSWORD` too. With `BASE_URL` set, Playwright
+If that copy's demo password is not the default, set `E2E_DEMO_PASSWORD` too. With `BASE_URL` set, Playwright
 runs only the `@smoke` tests whatever command starts it, and `scripts/run_tests.py` ignores `BASE_URL`, so the
-full suite never runs against the live site.
+full suite never runs against someone else's data.
 
 `npm run build` type-checks and builds the production bundle into `frontend/dist`, and `npm run lint` runs the
 linter.
@@ -271,18 +277,35 @@ python ml/scripts/run_final_model.py --data dataset/spamsentinel_final_data.csv 
 The raw A2 data (`data/`) is not part of this package: its licence does not allow redistribution, and
 the processed files hold real account IDs. `dataset/` is the cleaned subset the final model trains on.
 
-## Deploying to Vercel (later)
+## Optional: the LLM second opinion
 
-Not done yet; what to know when it is:
+On Check account, a fine-tuned large language model can read the same bio and tweets and give its own score
+beside the main model's, and the page says whether the two agree. The model is Qwen2.5-3B-Instruct with the QLoRA
+adapter trained in A2 on all three datasets (text only); see [docs/A2-pipeline.md](docs/A2-pipeline.md) for how it
+was trained and tested. Everything else in the app works without it: when it cannot run, the card says why.
 
-- **Database:** Vercel's file system does not keep files between requests, so the SQLite file would be
-  lost. Set `DATABASE_URL` to a hosted Postgres database. The code uses SQLAlchemy, so only the URL changes.
-- **Upload size:** the Hobby plan allows request bodies of 4.5 MB, which is why uploads are capped at 4 MB.
-- **Back end:** FastAPI runs on Vercel as one Python function (500 MB uncompressed limit, 300 s maximum
-  duration on Hobby, streaming responses supported). Set `JWT_SECRET`, `CORS_ORIGINS` and `DEMO_PASSWORD`
-  in the project's environment variables.
-- **Front end:** build with `npm run build` and serve `frontend/dist`; the front end calls `/api` on the
-  same origin, so route `/api` to the function.
+It needs:
+
+- an NVIDIA GPU with CUDA. The model runs in 4-bit and uses about 3 GB of GPU memory; it was tested on an 8 GB
+  laptop RTX 4060.
+- the CUDA build of PyTorch and the LLM packages, installed in the same environment as the back end.
+- the adapter weights, `models/llm_lora_pooled_text/adapter_model.safetensors` (120 MB). The file is too large
+  for git: download it from this repository's Releases page and put it in that folder.
+- the base model (about 6 GB), which Hugging Face downloads on the first start and keeps in its cache.
+
+```powershell
+$env:PYTHONNOUSERSITE = "1"
+.venv\Scripts\python.exe -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+.venv\Scripts\python.exe -m pip install -r requirements-llm.txt
+```
+
+Then start the back end as usual. It loads the LLM in the background (about 30 seconds; `GET /api/llm` reports
+`loading`, then `ready`), after which one account takes under half a second. Pasted text is scored in memory and
+never stored. The settings `LLM`, `LLM_ADAPTER` and `LLM_PRELOAD` are in the table under
+[Settings](#settings-env).
+
+The tests use a stand-in for the LLM, so they pass on any machine; one test loads the real model and runs only
+where a CUDA GPU, the packages and the adapter are present.
 
 ## Credits
 

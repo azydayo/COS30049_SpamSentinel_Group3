@@ -13,6 +13,7 @@ const here = fileURLToPath(new URL('.', import.meta.url))
 const deployed = process.env.BASE_URL
 const API_PORT = 8010
 const WEB_PORT = 5180
+const E2E_DIST = 'node_modules/.e2e-dist' // build output for the browser tests; node_modules is never committed
 
 /** The Python that has backend/requirements.txt installed: E2E_PYTHON, else the repo's .venv. */
 function python(): string {
@@ -65,10 +66,15 @@ export default defineConfig({
         // SQLAlchemy wants forward slashes, also on Windows.
         DATABASE_URL: `sqlite:///${(process.env.E2E_DB ?? '').replace(/\\/g, '/')}`,
         JWT_SECRET: 'e2e-only-secret-not-for-deployment',
+        // The LLM second opinion is off for these runs: results must not depend on a GPU being present.
+        LLM: 'off',
       },
     },
     {
-      command: `npx vite --port ${WEB_PORT} --strictPort`,
+      // A production build served by `vite preview`, not a second dev server: Vite refuses to start a dev server
+      // while one is already running for this folder (a developer's own on 5173), and this also tests the real
+      // build. It goes to its own folder, so a dist/ the developer made is left alone.
+      command: `npx vite build --outDir ${E2E_DIST} --emptyOutDir && npx vite preview --outDir ${E2E_DIST} --port ${WEB_PORT} --strictPort`,
       cwd: here,
       url: `http://localhost:${WEB_PORT}`,
       reuseExistingServer: false,

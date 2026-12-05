@@ -24,15 +24,24 @@ MAX_TWEETS = 200
 MAX_TWEET_CHARS = 1000
 
 
-def _profile_features(body: PredictionBody) -> tuple[dict, list[str]]:
-    """Validate profile-mode input and build the 64 features plus warnings."""
-    if body.profile is None:
-        raise ApiError(422, "A profile is required.", field="profile")
+def check_tweets(body: PredictionBody) -> list:
+    """The pasted tweets, refused with a 422 naming `tweets` when there are none, too many, or any is blank or too long.
+
+    Shared with the LLM second opinion, so both endpoints accept exactly the same input.
+    """
     tweets = body.tweets or []
     if not 1 <= len(tweets) <= MAX_TWEETS:
         raise ApiError(422, f"Paste between 1 and {MAX_TWEETS} tweets.", field="tweets")
     if any(not t.text.strip() or len(t.text) > MAX_TWEET_CHARS for t in tweets):
         raise ApiError(422, f"Each tweet must be 1 to {MAX_TWEET_CHARS} characters.", field="tweets")
+    return tweets
+
+
+def _profile_features(body: PredictionBody) -> tuple[dict, list[str]]:
+    """Validate profile-mode input and build the 64 features plus warnings."""
+    if body.profile is None:
+        raise ApiError(422, "A profile is required.", field="profile")
+    tweets = check_tweets(body)
     p = body.profile
     profile = ProfileInput(p.screen_name, p.followers, p.following, p.posts, p.bio)
     inputs = [TweetInput(t.text, t.repost) for t in tweets]

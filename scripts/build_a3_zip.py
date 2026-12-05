@@ -22,8 +22,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "submission" / "COS30049_Group03_SpamSentinel_A3.zip"
 
 # Top-level folders and files that belong in the package.
-INCLUDE_DIRS = ("frontend/", "backend/", "ml/", "models/", "dataset/", "docs/")
-INCLUDE_FILES = ("README.md", ".env.example", "environment.yml", "requirements.txt", "requirements-llm.txt")
+INCLUDE_DIRS = ("frontend/", "backend/", "ml/", "models/", "dataset/", "docs/", "scripts/")
+INCLUDE_FILES = ("README.md", ".env.example", "environment.yml", "requirements.txt", "requirements-llm.txt",
+                 "requirements-dev.txt")
 
 # Never packaged, even when tracked.
 EXCLUDE_PREFIXES = (

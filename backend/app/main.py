@@ -10,9 +10,10 @@ from sqlalchemy.orm import Session
 from .config import Settings, get_settings
 from .db import check_schema, init_db
 from .errors import ApiError, install_error_handlers
-from .routers import auth, batches, calibration, health, metrics, model, predictions, samples, settings as settings_router
+from .routers import auth, batches, calibration, health, llm, metrics, model, predictions, samples, settings as settings_router
 from .services.batches import purge_expired
 from .services.demo import ensure_demo_batch, seed_demo_user
+from .services.llm import LlmService
 from .services.registry import ModelStore
 from . import tables  # noqa: F401  (registers the ORM tables before init_db)
 
@@ -38,6 +39,10 @@ def create_app(settings: Settings | None = None, engine_kwargs: dict | None = No
             ensure_demo_batch(db, app.state.models, settings)
         except ApiError:
             pass
+    # The optional LLM: never blocks start-up; with no GPU or packages it just reports why it is unavailable.
+    app.state.llm = LlmService(settings.llm_enabled, settings.llm_adapter_dir)
+    if settings.llm_preload:
+        app.state.llm.start_background()
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
@@ -54,6 +59,7 @@ def create_app(settings: Settings | None = None, engine_kwargs: dict | None = No
     app.include_router(calibration.router)
     app.include_router(settings_router.router)
     app.include_router(metrics.router)
+    app.include_router(llm.router)
     return app
 
 

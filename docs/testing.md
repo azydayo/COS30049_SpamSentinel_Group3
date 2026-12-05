@@ -19,6 +19,7 @@ per test, so every request goes through validation, the database and the model e
 | `test_demo.py` | 6 | The demo batch: synthetic rows only, recreated when missing or expired |
 | `test_features.py` | 8 | Features built from a typed profile and pasted tweets match the A2 feature code |
 | `test_health.py` | 3 | The health endpoint, the shared error shape, and that the ML package imports |
+| `test_llm.py` | 20 | The LLM second opinion with a stand-in model: each unavailable state and its reason, loading once in the background, labels on the user’s band, validation, nothing stored; one test loads the real model where a GPU is present |
 | `test_model.py` | 10 | The active model, the version list, switching versions, and a missing model file |
 | `test_predictions.py` | 20 | Single checks: exact explanations, validation, tweet text never stored, history, delete, samples |
 | `test_smoke_model.py` | 4 | A short test of any model version, run by the promotion check before a version can go live |
@@ -72,6 +73,7 @@ Components render in a simulated browser (jsdom) with the API mocked, so each ca
 | `components/batch/QueueTable.test.tsx` | 11 | The queue table: columns, labels, reasons, saved decisions, sorting by score, the Review and Change buttons |
 | `components/batch/UploadPanel.test.tsx` | 11 | CSV upload: the preview, missing columns, file and row problems, uploading, server errors, choosing a new file |
 | `components/ErrorBoundary.test.tsx` | 2 | A crash while rendering shows a message and a Reload button |
+| `components/LlmOpinion.test.tsx` | 9 | The LLM second-opinion card: unavailable, loading, asking, agreement and disagreement, errors |
 | `components/ReviewBand.test.tsx` | 3 | Missing scores are shown, not crashed on |
 | `components/Toast.test.tsx` | 4 | Notifications are announced to screen readers |
 | `components/charts/*.test.ts(x)` | 14 | Decision donut, score histogram, per-source dot plot, chart theme |
@@ -92,7 +94,7 @@ ports (8010 and 5180) with a new temporary database. Tests tagged `@smoke` can a
 | File | Tests | What it covers |
 | --- | ---: | --- |
 | `auth.spec.ts` | 6 | Health (`@smoke`), signing in (`@smoke`), Insights shows the active version (`@smoke`), a wrong password, signing out protects the pages, the run uses its own database |
-| `check.spec.ts` | 4 | Checking an account by profile and tweets with its score, label, reasons and charts (`@smoke`), a sample account, invalid input never sent, an out-of-range feature |
+| `check.spec.ts` | 5 | Checking an account by profile and tweets with its score, label, reasons and charts (`@smoke`), the LLM card explaining when the LLM cannot run, a sample account, invalid input never sent, an out-of-range feature |
 | `batch.spec.ts` | 6 | Upload and live scoring, reviewing a row, the review CSV export, a file with bad rows, a file with no good rows, deleting a batch |
 | `models.spec.ts` | 2 | An admin switches the active model and new checks use it (then switches back); a normal user cannot switch, in the page or through the API |
 
@@ -100,17 +102,18 @@ The CSV files the batch tests upload are in `frontend/e2e/fixtures/` (features o
 
 ## Latest full run
 
-`python scripts/run_tests.py --coverage` on 4 December 2026 (Windows 11, Python 3.12, Node, Chromium),
+`python scripts/run_tests.py --coverage` on 5 December 2026 (Windows 11, Python 3.12, Node, Chromium),
 with every team member's tests included:
 
 | Area | Passed | Failed | Skipped | Time | Coverage | Result |
 | --- | --- | --- | --- | --- | --- | --- |
-| Back end | 117 | 0 | 0 | 183.2 s | 98.1% | pass |
-| ML | 74 | 0 | 19 | 416.7 s | 36.9% | pass |
-| Packaging | 42 | 0 | 0 | 33.6 s | n/a | pass |
-| Front end | 192 | 0 | 0 | 20.8 s | 70.7% | pass |
-| Browser | 18 | 0 | 0 | 136.5 s | n/a | pass |
+| Back end | 141 | 0 | 1 | 73.3 s | 96.7% | pass |
+| ML | 74 | 0 | 19 | 192.8 s | 36.9% | pass |
+| Packaging | 42 | 0 | 0 | 24.1 s | n/a | pass |
+| Front end | 201 | 0 | 0 | 17.0 s | 71.5% | pass |
+| Browser | 19 | 0 | 0 | 36.0 s | n/a | pass |
 
-Total: 443 passed, 0 failed, 19 skipped. Coverage is the share of code lines the tests run. The ML figure counts
+Total: 477 passed, 0 failed, 20 skipped. Coverage is the share of code lines the tests run. The ML figure counts
 every A2 research script in `ml/scripts/`, most of which need the licensed raw data or a GPU and are not run here;
 the library the web app uses (`ml/spamsentinel_ml/`) and the scripts it depends on are covered by `ml/tests/`.
+The one skipped back-end test loads the real LLM; it runs, and passes, on a machine with a CUDA GPU.

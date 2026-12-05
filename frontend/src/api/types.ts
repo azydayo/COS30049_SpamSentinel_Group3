@@ -124,6 +124,24 @@ export type PredictionRequest =
   | { mode: 'profile'; profile: ProfileInput; tweets: TweetInput[] }
   | { mode: 'features'; features: Record<string, number | null> }
 
+/** GET /llm: whether the optional LLM second opinion can run on this server, and if not, why. */
+export interface LlmStatus {
+  state: 'disabled' | 'unavailable' | 'not_loaded' | 'loading' | 'ready' | 'failed'
+  available: boolean
+  reason: string | null
+  model: string
+}
+
+/** POST /llm/score: the LLM's own score for the same profile and tweets, labelled with the same band. */
+export interface LlmOpinion {
+  spam_score: number
+  label: Label
+  review_band: ReviewBand
+  tweets_read: number
+  ms: number
+  model: string
+}
+
 export interface PredictionResult {
   id: number
   model_version: string

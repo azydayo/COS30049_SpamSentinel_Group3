@@ -3,10 +3,11 @@
 import * as Tabs from '@radix-ui/react-tabs'
 import { useState, type FormEvent } from 'react'
 import { useCheck, useModel, useSamples } from '../api/hooks'
-import type { ApiError, Contribution, FeatureMeta, ModelInfo, PredictionResult, Sample } from '../api/types'
+import type { ApiError, Contribution, FeatureMeta, ModelInfo, PredictionRequest, PredictionResult, Sample } from '../api/types'
 import { Contributions, TOP } from '../components/charts/Contributions'
 import { FeatureVsTypical } from '../components/charts/FeatureVsTypical'
 import { ScoreBar } from '../components/charts/ScoreBar'
+import { LlmOpinion } from '../components/LlmOpinion'
 import { LabelTag, ReviewBand } from '../components/ReviewBand'
 import { featureLabel, formatScore, formatValue } from '../lib/format'
 import { reconcileReposts, validateFeature, validateTweets } from '../lib/validation'
@@ -84,7 +85,8 @@ export default function Check() {
   const [reposts, setReposts] = useState<Set<string>>(new Set())
   const [values, setValues] = useState<Record<string, string>>({})
   const [errors, setErrors] = useState<Errors>({})
-  const [shown, setShown] = useState<{ result: PredictionResult; sample: Sample | null } | null>(null)
+  // `request` is kept for the LLM second opinion, which reads the same profile and tweets (profile mode only).
+  const [shown, setShown] = useState<{ result: PredictionResult; sample: Sample | null; request: PredictionRequest | null } | null>(null)
   const [showAll, setShowAll] = useState(false)
   const [picked, setPicked] = useState<{ id: number; feature: string } | null>(null)
 
@@ -99,7 +101,9 @@ export default function Check() {
   const pageError = apiError && !serverField ? apiError.detail : null
 
   function submit(body: Parameters<typeof check.mutate>[0], sample: Sample | null) {
-    check.mutate(body, { onSuccess: (result) => { setShown({ result, sample }); setShowAll(false) } })
+    check.mutate(body, {
+      onSuccess: (result) => { setShown({ result, sample, request: body.mode === 'profile' ? body : null }); setShowAll(false) },
+    })
   }
 
   function onSubmit(e: FormEvent) {
@@ -233,8 +237,8 @@ export default function Check() {
 
         <section className={styles.results} aria-label="Result">
           {shown ? (
-            <Result result={shown.result} sample={shown.sample} model={model.data} showAll={showAll} setShowAll={setShowAll}
-              picked={picked} setPicked={setPicked} />
+            <Result result={shown.result} sample={shown.sample} request={shown.request} model={model.data} showAll={showAll}
+              setShowAll={setShowAll} picked={picked} setPicked={setPicked} />
           ) : (
             <div className={styles.empty}>
               <h2>No result yet</h2>
@@ -290,10 +294,11 @@ function ReasonList({ items, features }: { items: Contribution[]; features: Feat
   )
 }
 
-/** The right-hand side: score, label, band, warnings and the three charts. */
-function Result({ result, sample, model, showAll, setShowAll, picked, setPicked }: {
+/** The right-hand side: score, label, band, warnings, the LLM second opinion and the three charts. */
+function Result({ result, sample, request, model, showAll, setShowAll, picked, setPicked }: {
   result: PredictionResult
   sample: Sample | null
+  request: PredictionRequest | null
   model: ModelInfo
   showAll: boolean
   setShowAll: (v: boolean) => void
@@ -316,6 +321,8 @@ function Result({ result, sample, model, showAll, setShowAll, picked, setPicked 
         {result.warnings.map((w) => <p key={w} className={styles.warn} role="status">{w}</p>)}
       </div>
       <div className={styles.card}><ScoreBar score={result.spam_score} band={result.review_band} label={result.label} /></div>
+      {/* Keyed by the check, so a new result starts with no LLM answer from the last one. */}
+      <div className={styles.card}><LlmOpinion key={result.id} request={request} mainLabel={result.label} /></div>
       <div className={styles.card}>
         <h2>Why this score</h2>
         <Contributions items={result.contributions} showAll={showAll} />

@@ -14,7 +14,8 @@ REQUIRED = [
     "frontend/package.json", "frontend/src/main.tsx",
     "ml/spamsentinel_ml/__init__.py",
     "models/registry.json", "models/spamsentinel_final.joblib",
-    "docs/api.md",
+    "docs/api.md", "docs/testing.md",
+    "scripts/run_tests.py", "requirements-dev.txt",
 ]
 LIMIT_MB = 50  # about 16 MB today; a jump past this means something large slipped in
 
